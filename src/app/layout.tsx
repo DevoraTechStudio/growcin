@@ -4,6 +4,7 @@ import { Manrope, Bricolage_Grotesque } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/layout/FinalCTA";
+import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 // import { FloatingAssistant } from "@/components/ui/FloatingAssistant";
 import schemas from "../../public/schema-all.json";
 import "./globals.css";
@@ -142,6 +143,7 @@ export default function RootLayout({
         <main className="flex-1 relative z-10">{children}</main>
         <FinalCTA />
         <Footer />
+        <AnalyticsProvider />
         {/* <FloatingAssistant /> */}
       </body>
     </html>
