@@ -60,7 +60,6 @@ export default function Home() {
   const [dashView, setDashView] = React.useState<"dashboard" | "analytics" | "writer" | "campaigns">(
     "dashboard"
   )
-  const [pricingCurrency, setPricingCurrency] = React.useState<"USD" | "INR">("USD")
 
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -822,37 +821,13 @@ export default function Home() {
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-6">
             Free to connect.{" "}
             <span className="font-serif-accent italic font-normal text-[#A855F7]">
-              Plans from {pricingCurrency === "USD" ? "$129" : "₹10,999"} a month.
+              Plans from $89 a month.
             </span>
           </h2>
 
-          <p className="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600 mb-8">
+          <p className="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600 mb-12">
             Connecting your ad account is 100% free with read-only diagnostics. Paid plans protect your spend from CPA creep, fatigued creatives, and dead hours.
           </p>
-
-          {/* Currency Switcher */}
-          <div className="inline-flex items-center p-1 rounded-full bg-white border border-purple-100 text-xs font-semibold shadow-xs mb-12">
-            <button
-              type="button"
-              onClick={() => setPricingCurrency("USD")}
-              className={cn(
-                "px-4 py-1.5 rounded-full transition-all cursor-pointer",
-                pricingCurrency === "USD" ? "bg-purple-600 text-white shadow-xs" : "text-slate-500 hover:text-slate-900"
-              )}
-            >
-              USD ($)
-            </button>
-            <button
-              type="button"
-              onClick={() => setPricingCurrency("INR")}
-              className={cn(
-                "px-4 py-1.5 rounded-full transition-all cursor-pointer",
-                pricingCurrency === "INR" ? "bg-purple-600 text-white shadow-xs" : "text-slate-500 hover:text-slate-900"
-              )}
-            >
-              INR (₹)
-            </button>
-          </div>
 
           <div className="grid gap-6 sm:grid-cols-3 text-left items-stretch">
             {/* Entry Plan */}
@@ -862,7 +837,7 @@ export default function Home() {
                   Entry
                 </p>
                 <p className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 font-mono">
-                  {pricingCurrency === "USD" ? "$129" : "₹10,999"}
+                  $89
                   <span className="ml-1 text-sm font-normal text-slate-500 font-sans">
                     /month
                   </span>
@@ -908,7 +883,7 @@ export default function Home() {
                   Starter
                 </p>
                 <p className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 font-mono">
-                  {pricingCurrency === "USD" ? "$235" : "₹19,999"}
+                  $161
                   <span className="ml-1 text-sm font-normal text-slate-500 font-sans">
                     /month
                   </span>
@@ -957,7 +932,7 @@ export default function Home() {
                   Agency
                 </p>
                 <p className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 font-mono">
-                  {pricingCurrency === "USD" ? "$779" : "₹66,000"}
+                  $549
                   <span className="ml-1 text-sm font-normal text-slate-500 font-sans">
                     /month
                   </span>

@@ -67,7 +67,6 @@ const FEATURE_SECTIONS = [
 
 export default function PricingPage() {
   const [isAnnual, setIsAnnual] = React.useState(true)
-  const [currency, setCurrency] = React.useState<"INR" | "USD">("USD")
 
   return (
     <div className="flex flex-col w-full overflow-hidden">
@@ -106,30 +105,6 @@ export default function PricingPage() {
 
           {/* Toggle Switches */}
           <div className="flex flex-wrap items-center justify-center gap-6">
-            {/* Currency Toggle */}
-            <div className="inline-flex items-center p-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold">
-              <button
-                type="button"
-                onClick={() => setCurrency("USD")}
-                className={cn(
-                  "px-4 py-1.5 rounded-full transition-all cursor-pointer",
-                  currency === "USD" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"
-                )}
-              >
-                USD ($)
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrency("INR")}
-                className={cn(
-                  "px-4 py-1.5 rounded-full transition-all cursor-pointer",
-                  currency === "INR" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"
-                )}
-              >
-                INR (₹)
-              </button>
-            </div>
-
             {/* Annual / Monthly Toggle */}
             <div className="inline-flex items-center p-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold">
               <button
@@ -182,16 +157,14 @@ export default function PricingPage() {
 
                 <div className="mb-6">
                   <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">
-                    {currency === "USD"
-                      ? isAnnual ? "$1,290" : "$129"
-                      : isAnnual ? "₹1,09,999" : "₹10,999"}
+                    $89
                     <span className="text-xs font-normal text-slate-500 font-sans ml-1">
-                      {isAnnual ? "/year" : "/mo"}
+                      /mo
                     </span>
                   </div>
                   {isAnnual && (
                     <p className="text-xs text-purple-700 font-medium mt-1">
-                      Approx. {currency === "USD" ? "$107" : "₹9,166"} / month
+                      Billed $1,068 / year
                     </p>
                   )}
                   <p className="text-xs text-slate-500 mt-2 leading-relaxed">
@@ -246,16 +219,14 @@ export default function PricingPage() {
 
                 <div className="mb-6">
                   <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">
-                    {currency === "USD"
-                      ? isAnnual ? "$2,330" : "$235"
-                      : isAnnual ? "₹1,99,999" : "₹19,999"}
+                    $161
                     <span className="text-xs font-normal text-slate-500 font-sans ml-1">
-                      {isAnnual ? "/year" : "/mo"}
+                      /mo
                     </span>
                   </div>
                   {isAnnual && (
                     <p className="text-xs text-purple-700 font-medium mt-1">
-                      Approx. {currency === "USD" ? "$194" : "₹16,666"} / month
+                      Billed $1,932 / year
                     </p>
                   )}
                   <p className="text-xs text-slate-500 mt-2 leading-relaxed">
@@ -318,16 +289,14 @@ export default function PricingPage() {
 
                 <div className="mb-6">
                   <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">
-                    {currency === "USD"
-                      ? isAnnual ? "$7,790" : "$779"
-                      : isAnnual ? "₹6,60,000" : "₹66,000"}
+                    $549
                     <span className="text-xs font-normal text-slate-500 font-sans ml-1">
-                      {isAnnual ? "/year" : "/mo"}
+                      /mo
                     </span>
                   </div>
                   {isAnnual && (
                     <p className="text-xs text-purple-700 font-bold mt-1">
-                      Approx. {currency === "USD" ? "$649" : "₹55,000"} / month
+                      Billed $6,588 / year
                     </p>
                   )}
                   <p className="text-xs text-slate-500 mt-2 leading-relaxed">
@@ -443,11 +412,11 @@ export default function PricingPage() {
                   No card needed
                 </div>
                 <h3 className="text-3xl sm:text-4xl font-bold mb-3">
-                  See real ROI before you spend a single rupee or dollar
+                  See real ROI before you spend a single dollar
                 </h3>
                 <p className="text-purple-200 text-base max-w-2xl leading-relaxed mb-6">
                   <span className="text-2xl font-bold text-white font-mono mr-2">
-                    {currency === "USD" ? "$0" : "₹0"}
+                    $0
                   </span>
                   free forever. Connect your live Meta ad account in read-only mode. Receive creative fatigue scores, dead-hour analysis, and your revenue audit report in 24 hours.
                 </p>
