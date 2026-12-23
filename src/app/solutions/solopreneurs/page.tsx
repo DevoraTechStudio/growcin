@@ -1,15 +1,17 @@
-"use client"
+import type { Metadata } from "next"
 
-import * as React from "react"
-import Link from "next/link"
-import { motion } from "framer-motion"
+export const metadata: Metadata = {
+  title: "Ad Intelligence for Solopreneurs",
+  description:
+    "24/7 Meta Ads monitoring, CPA guardrails, and automated lead qualification built for solo founders and lean operators.",
+  alternates: {
+    canonical: "https://www.growcin.com/solutions/solopreneurs/",
+  },
+}
 
 export default function SolopreneursPage() {
   return (
-    <div className="flex flex-col w-full overflow-hidden">
-      {/* ========================================================================= */}
-      {/* 1. HERO SECTION                                                           */}
-      {/* ========================================================================= */}
+    <div className="flex flex-col w-full overflow-x-clip">
       <section className="relative overflow-hidden pt-36 pb-20 lg:pt-48 lg:pb-28 bg-[linear-gradient(180deg,#FBF9FF_0%,#FFFFFF_40%,#FBF9FE_100%)]">
         <div
           aria-hidden="true"
@@ -30,7 +32,7 @@ export default function SolopreneursPage() {
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.08] mb-6">
             Enterprise Ad Intelligence for{" "}
-            <span className="font-serif-accent italic font-normal text-[#A855F7]">
+            <span className="font-serif-accent italic font-normal text-purple-700">
               Solopreneurs
             </span>
           </h1>
@@ -40,23 +42,27 @@ export default function SolopreneursPage() {
           </p>
 
           <a
-            href="https://forms.gle/36tzEAi9VzfcBD9EA" target="_blank" rel="noopener noreferrer"
+            href="https://forms.gle/36tzEAi9VzfcBD9EA"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-purple-700 hover:to-indigo-700 text-white font-semibold rounded-full shadow-lg shadow-purple-500/25 transition-all hover:-translate-y-0.5"
           >
             <span>Run Free Read-Only Audit</span>
-            <span className="material-symbols-outlined text-base">arrow_forward</span>
+            <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
       </section>
 
-      {/* ========================================================================= */}
-      {/* 2. THE THREE ADVANTAGES                                                   */}
-      {/* ========================================================================= */}
       <section className="py-24 bg-white">
         <div className="container mx-auto max-w-6xl px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              Why Solo Founders Choose Growcin
+            </h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-8 rounded-3xl bg-[#FAF8FD] border border-purple-100/80">
-              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4">
+              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4" aria-hidden="true">
                 shield
               </span>
               <h3 className="text-xl font-bold text-slate-900 mb-2">No Budget Bleed</h3>
@@ -66,7 +72,7 @@ export default function SolopreneursPage() {
             </div>
 
             <div className="p-8 rounded-3xl bg-[#FAF8FD] border border-purple-100/80">
-              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4">
+              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4" aria-hidden="true">
                 chat
               </span>
               <h3 className="text-xl font-bold text-slate-900 mb-2">WhatsApp Qualification</h3>
@@ -76,7 +82,7 @@ export default function SolopreneursPage() {
             </div>
 
             <div className="p-8 rounded-3xl bg-[#FAF8FD] border border-purple-100/80">
-              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4">
+              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4" aria-hidden="true">
                 auto_graph
               </span>
               <h3 className="text-xl font-bold text-slate-900 mb-2">Zero Agency Overhead</h3>

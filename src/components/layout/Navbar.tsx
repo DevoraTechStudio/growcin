@@ -94,7 +94,7 @@ export function Navbar() {
         {/* Desktop Actions & Mobile Trigger */}
         <div className="flex items-center gap-3 sm:gap-4">
           {/* <Link
-            href="/login"
+            href="/login/"
             className="hidden sm:inline-flex items-center text-sm font-semibold text-slate-600 hover:text-slate-900 px-3 py-1.5 transition-colors"
           >
             Log in
@@ -107,17 +107,19 @@ export function Navbar() {
             className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-primary hover:bg-primary-dark transition-all duration-200 shadow-sm shadow-primary/20 active:scale-95"
           >
             <span>Get Free Audit</span>
-            <span className="material-symbols-outlined text-[15px] leading-none -mr-0.5">
+            <span className="material-symbols-outlined text-[15px] leading-none -mr-0.5" aria-hidden="true">
               arrow_forward
             </span>
           </a>
 
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
             className="lg:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
-            <span className="material-symbols-outlined text-[24px]">
+            <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
               {mobileMenuOpen ? "close" : "menu"}
             </span>
           </button>
@@ -166,14 +168,14 @@ export function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 px-4 flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-dark text-white rounded-full text-xs font-bold uppercase tracking-widest shadow-sm shadow-primary/25 active:scale-98 transition-all"
+                  className="w-full py-3 px-4 flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-dark text-white rounded-full text-xs font-bold uppercase tracking-widest shadow-sm shadow-primary/25 active:scale-[0.98] transition-all"
                 >
                   <span>Get Free Audit</span>
-                  <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
                 </a>
 
                 {/* <Link
-                  href="/login"
+                  href="/login/"
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full py-2.5 px-4 rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50 text-center text-xs font-bold uppercase tracking-wider transition-colors block"
                 >

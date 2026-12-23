@@ -1,12 +1,17 @@
-"use client"
+import type { Metadata } from "next"
 
-import * as React from "react"
-import Link from "next/link"
-import { motion } from "framer-motion"
+export const metadata: Metadata = {
+  title: "Autonomous Email Automation",
+  description:
+    "Nurture qualified leads with intent-triggered email sequences, CPA threshold alerts, and two-way CRM sync.",
+  alternates: {
+    canonical: "https://www.growcin.com/platform/email-automation/",
+  },
+}
 
 export default function EmailAutomationPage() {
   return (
-    <div className="flex flex-col w-full overflow-hidden">
+    <div className="flex flex-col w-full overflow-x-clip">
       <section className="relative overflow-hidden pt-36 pb-20 lg:pt-48 lg:pb-28 bg-[linear-gradient(180deg,#FBF9FF_0%,#FFFFFF_40%,#FBF9FE_100%)]">
         <div
           aria-hidden="true"
@@ -27,7 +32,7 @@ export default function EmailAutomationPage() {
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.08] mb-6">
             Autonomous Email{" "}
-            <span className="font-serif-accent italic font-normal text-[#A855F7]">
+            <span className="font-serif-accent italic font-normal text-purple-700">
               Automation
             </span>
           </h1>
@@ -37,20 +42,27 @@ export default function EmailAutomationPage() {
           </p>
 
           <a
-            href="https://forms.gle/36tzEAi9VzfcBD9EA" target="_blank" rel="noopener noreferrer"
+            href="https://forms.gle/36tzEAi9VzfcBD9EA"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-purple-700 hover:to-indigo-700 text-white font-semibold rounded-full shadow-lg shadow-purple-500/25 transition-all hover:-translate-y-0.5"
           >
             <span>Activate Email Flows</span>
-            <span className="material-symbols-outlined text-base">arrow_forward</span>
+            <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
       </section>
 
       <section className="py-24 bg-white">
         <div className="container mx-auto max-w-6xl px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              Lifecycle Flows &amp; Alerting
+            </h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-8 rounded-3xl bg-[#FAF8FD] border border-purple-100">
-              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4">
+              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4" aria-hidden="true">
                 mark_email_read
               </span>
               <h3 className="text-xl font-bold text-slate-900 mb-2">Intent-Triggered Sequences</h3>
@@ -60,7 +72,7 @@ export default function EmailAutomationPage() {
             </div>
 
             <div className="p-8 rounded-3xl bg-[#FAF8FD] border border-purple-100">
-              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4">
+              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4" aria-hidden="true">
                 notifications_active
               </span>
               <h3 className="text-xl font-bold text-slate-900 mb-2">Executive Alerts</h3>
@@ -70,7 +82,7 @@ export default function EmailAutomationPage() {
             </div>
 
             <div className="p-8 rounded-3xl bg-[#FAF8FD] border border-purple-100">
-              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4">
+              <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4" aria-hidden="true">
                 hub
               </span>
               <h3 className="text-xl font-bold text-slate-900 mb-2">CRM Synchronization</h3>

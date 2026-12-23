@@ -101,7 +101,7 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 bg-white border-t border-slate-200 flex-shrink-0">
-      {/* 6-Column Navigation */}
+      {/* 7-Column Navigation */}
       <div className="bg-white border-b border-slate-100 relative px-4 md:px-0">
         <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:calc(100%/7)_100%] max-w-[1400px] mx-auto hidden md:block" />
 
@@ -118,7 +118,7 @@ export function Footer() {
                 <span className="font-bold text-2xl tracking-tight text-slate-900 block leading-tight">
                   Grow<span className="text-[#A855F7]">cin</span>
                 </span>
-                <span className="text-xs text-slate-400 font-medium">Continuous Campaign Surveillance</span>
+                <span className="text-xs text-slate-500 font-medium">Continuous Campaign Surveillance</span>
               </div>
             </Link>
             <div className="flex items-center gap-3 flex-wrap">
@@ -142,14 +142,17 @@ export function Footer() {
                   className="flex flex-col md:gap-6 border-b md:border-b-0 border-slate-50 last:border-b-0"
                 >
                   <button
+                    type="button"
+                    aria-expanded={isOpen}
                     onClick={() => toggleAccordion(col.title)}
                     className="flex items-center justify-between w-full py-5 md:py-0 md:cursor-default"
                   >
-                    <h3 className="text-[10px] font-extrabold tracking-[0.2em] text-slate-400 uppercase">
+                    <h3 className="text-[10px] font-extrabold tracking-[0.2em] text-slate-500 uppercase">
                       {col.title}
                     </h3>
                     <span
-                      className={`material-symbols-outlined text-slate-300 transition-transform duration-300 md:hidden ${
+                      aria-hidden="true"
+                      className={`material-symbols-outlined text-slate-400 transition-transform duration-300 md:hidden ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     >
@@ -222,7 +225,7 @@ export function Footer() {
               href="https://twitter.com/growcin"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-slate-700 transition-colors"
+              className="text-slate-500 hover:text-slate-800 transition-colors"
               aria-label="Growcin on Twitter / X"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -233,7 +236,7 @@ export function Footer() {
               href="https://www.linkedin.com/company/growcin"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-[#0A66C2] transition-colors"
+              className="text-slate-500 hover:text-[#0A66C2] transition-colors"
               aria-label="Growcin on LinkedIn"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">

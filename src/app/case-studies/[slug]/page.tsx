@@ -1,15 +1,34 @@
+import type { Metadata } from "next"
 import * as React from "react"
 import Link from "next/link"
 import { StatNumber } from "@/components/ui/StatNumber"
 import { Button } from "@/components/ui/Button"
 
+const SLUGS = [
+  "techcorp-tracking-disaster",
+  "agencyx-efficiency",
+  "ecommerce-fatigue",
+  "b2b-whatsapp-intent",
+]
+
 export async function generateStaticParams() {
-  return [
-    { slug: "techcorp-tracking-disaster" },
-    { slug: "agencyx-efficiency" },
-    { slug: "ecommerce-fatigue" },
-    { slug: "b2b-whatsapp-intent" },
-  ]
+  return SLUGS.map((slug) => ({ slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  return {
+    title: "Case Study",
+    description:
+      "How Growcin detected a broken tracking event early and protected campaign budget from zero-intent ad spend.",
+    alternates: {
+      canonical: `https://www.growcin.com/case-studies/${slug}/`,
+    },
+  }
 }
 
 export default function CaseStudyDetailPage() {
@@ -17,10 +36,10 @@ export default function CaseStudyDetailPage() {
     <div className="flex flex-col w-full overflow-hidden">
       <div className="container mx-auto max-w-4xl px-4 sm:px-6 pt-32 pb-12">
         <Link
-          href="/case-studies"
+          href="/case-studies/"
           className="inline-flex items-center gap-2 text-sm text-body hover:text-[var(--color-ink)] transition-colors mb-10 font-medium"
         >
-          <span className="material-symbols-outlined text-base">arrow_back</span>
+          <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
           Back to case studies
         </Link>
 
@@ -69,8 +88,8 @@ export default function CaseStudyDetailPage() {
               </div>
             ))}
           </div>
-          <p className="text-center mt-4 text-xs text-slate-400">
-            * Verified performance telemetry from client audit lookback window
+          <p className="text-center mt-4 text-xs text-slate-500">
+            Performance telemetry from client audit lookback window
           </p>
         </div>
       </section>

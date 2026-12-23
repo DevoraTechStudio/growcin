@@ -144,7 +144,7 @@ export default function PricingPage() {
       <section className="pb-24 bg-white">
         <div className="container mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            
+
             {/* 1. Entry */}
             <div className="rounded-3xl p-7 bg-[#FAF8FD] border border-purple-100 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10">
               <div>
@@ -276,7 +276,7 @@ export default function PricingPage() {
             {/* 3. Agency (Featured) */}
             <div className="rounded-3xl p-7 bg-gradient-to-b from-purple-50/90 via-white to-purple-50/50 border-2 border-[#A855F7] flex flex-col justify-between shadow-xl shadow-purple-500/15 relative transition-all duration-300 hover:-translate-y-1">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#A855F7] text-white text-[9px] font-extrabold uppercase tracking-widest shadow-md">
-                Featured For Agencies
+                For Agencies
               </div>
 
               <div>
@@ -390,13 +390,15 @@ export default function PricingPage() {
               </div>
 
               <div>
-                <Link
-                  href="/contact/"
+                <a
+                  href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ13LgvF5NejuXGRDqvS4VUR584JG2eqrImNEgVHMAWh9kqyTawLvPA3wSwpXWaOq7zhgGCHWkeq"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full block text-center py-3 rounded-full border border-purple-200 text-purple-900 font-bold text-xs uppercase tracking-widest hover:bg-purple-50 transition-colors"
                 >
                   Talk To Us
-                </Link>
-                <p className="text-[10px] text-center text-slate-400 mt-2">Tailored agreement</p>
+                </a>
+                <p className="text-[10px] text-center text-slate-500 mt-2">Tailored agreement</p>
               </div>
             </div>
 

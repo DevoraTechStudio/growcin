@@ -15,14 +15,14 @@
   --color-border-subtle: rgba(168, 85, 247, 0.08);
   --color-border-strong: rgba(168, 85, 247, 0.16);
 
-  --font-sans: var(--font-manrope), "Manrope", sans-serif;
-  --font-body: var(--font-manrope), "Manrope", sans-serif;
-  --font-headline: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
-  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
-  --font-bricolage: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
-  --font-manrope: var(--font-manrope), "Manrope", sans-serif;
-  --font-serif: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
-  --font-serif-accent: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-headline: "Bricolage Grotesque", sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-bricolage: "Bricolage Grotesque", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+  --font-serif: "Bricolage Grotesque", sans-serif;
+  --font-serif-accent: "Bricolage Grotesque", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -68,7 +68,7 @@
   --color-brand-accent: #A855F7;
   --color-brand-secondary: #7C3AED;
   --color-brand-cyan: #06B6D4;
-  --color-product: #A855F7;
+  --color-product: #0F172A;
   --color-status-good: #10B981;
   --color-status-warn: #F59E0B;
   --color-status-bad: #EF4444;
@@ -79,12 +79,9 @@
 /* ========================================================================= */
 html {
   touch-action: manipulation;
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-}
-
-html {
   font-family: var(--font-manrope), "Manrope", sans-serif;
 }
 
@@ -99,7 +96,7 @@ body {
   -ms-text-size-adjust: 100%;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -107,11 +104,11 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif !important;
 }
 
-/* Mobile responsive resets */
+/* Mobile responsive resets — use clip so position: sticky continues to work */
 html, body, main {
-  overflow-x: hidden !important;
-  max-width: 100% !important;
-  width: 100% !important;
+  overflow-x: clip;
+  max-width: 100%;
+  width: 100%;
 }
 
 img, video, iframe {
@@ -673,13 +670,69 @@ body::selection {
   white-space: nowrap;
   font-variation-settings:
     'FILL' 0,
-    'wght' 400,
+    'wght' 300,
     'GRAD' 0,
     'opsz' 24;
   font-family: 'Material Symbols Outlined';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1;
   display: inline-block;
+}
+
+.brand-gradient-bg {
+  background-image: linear-gradient(135deg, #7C3AED 0%, #9333EA 55%, #C026D3 100%);
+}
+
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-medium {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes float-fast {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 4.5s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 3.5s ease-in-out infinite;
 }
 

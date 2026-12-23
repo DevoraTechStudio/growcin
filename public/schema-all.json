@@ -44,14 +44,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Free Meta Ads Audit & AI Campaign Manager | Growcin",
-    "speakable": {
-      "@type": "SpeakableSpecification",
-      "cssSelector": [
-        ".speakable-hero",
-        ".speakable-faq-answer"
-      ]
-    }
+    "name": "Free Meta Ads Audit & AI Campaign Manager | Growcin"
   },
   {
     "@context": "https://schema.org",
@@ -76,7 +69,7 @@
     },
     "offers": {
       "@type": "Offer",
-      "price": "49",
+      "price": "89",
       "priceCurrency": "USD",
       "availability": "https://schema.org/OnlineOnly"
     },
@@ -170,12 +163,12 @@
       },
       {
         "@type": "Question",
-        "@id": "https://www.growcin.com#faq-q5-does-ai-chat-assist-replace-my-meta-ads-manager",
-        "url": "https://www.growcin.com#faq-q5-does-ai-chat-assist-replace-my-meta-ads-manager",
+        "@id": "https://www.growcin.com#faq-q5-does-growcin-replace-my-meta-ads-manager",
+        "url": "https://www.growcin.com#faq-q5-does-growcin-replace-my-meta-ads-manager",
         "name": "Does Growcin replace my Meta Ads Manager?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "@id": "https://www.growcin.com#faq-q5-does-ai-chat-assist-replace-my-meta-ads-manager-answer",
+          "@id": "https://www.growcin.com#faq-q5-does-growcin-replace-my-meta-ads-manager-answer",
           "text": "No. Growcin connects to your existing Meta Ads Manager account - it does not replace it. You keep full access to Ads Manager while adding a campaign intelligence layer on top."
         }
       },

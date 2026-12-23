@@ -31,7 +31,7 @@ export default function LoginPage() {
         <div className="flex items-center gap-6 text-xs font-semibold text-slate-500">
           <div>
             New here?{" "}
-            <Link href="/signup" className="text-[#A855F7] hover:underline font-bold">
+            <Link href="/signup/" className="text-[#A855F7] hover:underline font-bold">
               Create an account
             </Link>
           </div>
@@ -160,7 +160,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => {
-                  window.location.href = "/signup"
+                  window.location.href = "/signup/"
                 }}
                 className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-all hover:border-slate-300 shadow-sm cursor-pointer"
               >
@@ -197,10 +197,11 @@ export default function LoginPage() {
               {/* Form */}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700">
+                  <label htmlFor="login-email" className="text-xs font-bold text-slate-700">
                     Email
                   </label>
                   <input
+                    id="login-email"
                     type="email"
                     required
                     value={email}
@@ -212,7 +213,7 @@ export default function LoginPage() {
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-slate-700">
+                    <label htmlFor="login-password" className="text-xs font-bold text-slate-700">
                       Password
                     </label>
                     <Link
@@ -224,6 +225,7 @@ export default function LoginPage() {
                   </div>
                   <div className="relative">
                     <input
+                      id="login-password"
                       type={showPassword ? "text" : "password"}
                       required
                       value={password}
@@ -278,7 +280,7 @@ export default function LoginPage() {
               <div className="text-center text-xs text-slate-500 border-t border-slate-100 pt-5 mt-6">
                 Don&apos;t have an account?{" "}
                 <Link
-                  href="/signup"
+                  href="/signup/"
                   className="text-[#A855F7] hover:underline font-bold"
                 >
                   Start free trial
@@ -290,14 +292,14 @@ export default function LoginPage() {
       </main>
 
       {/* Footer Links */}
-      <footer className="w-full px-6 py-4 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 border-t border-slate-100">
-        <Link href="/legal/privacy" className="hover:text-slate-600 transition-colors">
+      <footer className="w-full px-6 py-4 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 border-t border-slate-100">
+        <Link href="/legal/privacy/" className="hover:text-slate-700 transition-colors">
           Privacy Policy
         </Link>
-        <Link href="/legal/terms-conditions" className="hover:text-slate-600 transition-colors">
+        <Link href="/legal/terms-conditions/" className="hover:text-slate-700 transition-colors">
           Terms & Conditions
         </Link>
-        <Link href="mailto:support@growcin.com" className="hover:text-slate-600 transition-colors">
+        <Link href="mailto:support@growcin.com" className="hover:text-slate-700 transition-colors">
           Help & Support
         </Link>
       </footer>

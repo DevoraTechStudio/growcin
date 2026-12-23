@@ -19,7 +19,7 @@ export function FinalCTA() {
               </span>
               <span className="w-8 sm:w-12 h-px bg-white/40" />
             </div>
-            <h2 className="text-2xl xs:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-white leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-white leading-tight">
               Stop ad budget leaks before they cost you.
             </h2>
             <p className="text-sm sm:text-base md:text-lg text-white/80 mb-8 sm:mb-10 max-w-xl mx-auto leading-relaxed">
@@ -40,11 +40,11 @@ export function FinalCTA() {
                 rel="noopener noreferrer"
                 className="px-8 py-3.5 bg-white/15 border border-white/30 text-white text-base font-semibold rounded-full hover:bg-white/25 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 w-full sm:w-auto backdrop-blur-sm cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[20px]">play_circle</span>
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
                 Book Walkthrough
               </a>
             </div>
-            <p className="text-sm text-white/60 mt-8">
+            <p className="text-sm text-white/85 mt-8">
               100% free · Read-only access · No credit card required
             </p>
           </div>

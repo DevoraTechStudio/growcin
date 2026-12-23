@@ -1,25 +1,16 @@
-import type { Metadata } from "next";
-import Script from "next/script";
-import { Manrope, Bricolage_Grotesque } from "next/font/google";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { FinalCTA } from "@/components/layout/FinalCTA";
+import type { Metadata, Viewport } from "next";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 // import { FloatingAssistant } from "@/components/ui/FloatingAssistant";
 import schemas from "../../public/schema-all.json";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const bricolageGrotesque = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  display: "swap",
-});
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#A855F7",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.growcin.com"),
@@ -107,11 +98,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${manrope.variable} scroll-smooth h-full antialiased`}
+      className="scroll-smooth h-full antialiased"
     >
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#A855F7" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -138,11 +127,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans antialiased selection:bg-purple-500/20 bg-[#FAF8FD] text-slate-900">
-        <Navbar />
-        <div className="fixed inset-0 grid-bg pointer-events-none z-0" />
-        <main className="flex-1 relative z-10">{children}</main>
-        <FinalCTA />
-        <Footer />
+        <SiteShell>{children}</SiteShell>
         <AnalyticsProvider />
         {/* <FloatingAssistant /> */}
       </body>

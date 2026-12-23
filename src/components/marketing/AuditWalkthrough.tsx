@@ -180,10 +180,10 @@ export function AuditWalkthrough() {
                     <div className="py-6 flex items-end justify-between gap-1 h-44">
                       {Array.from({ length: 24 }).map((_, h) => {
                         const isWaste = h >= 0 && h <= 4
-                        const isPeak = h >= 18 && h <= 21
-                        const height = isWaste ? 50 + h * 8 : isPeak ? 90 + (h % 3) * 15 : 15 + (h * 3) % 40
+                        const isPeak = h === 19 || h === 20
+                        const height = isWaste ? 48 + h * 7 : isPeak ? 84 + (h === 20 ? 12 : 0) : 18 + (h * 5) % 28
                         return (
-                          <div key={h} className="flex-1 flex flex-col items-center gap-1">
+                          <div key={h} className="flex-1 h-full flex flex-col justify-end items-center gap-1">
                             <div
                               className={cn(
                                 "w-full rounded-t-sm transition-all",
@@ -191,7 +191,7 @@ export function AuditWalkthrough() {
                               )}
                               style={{ height: `${height}%` }}
                             />
-                            <span className="text-[8px] font-mono text-slate-400">
+                            <span className="text-[9px] font-mono text-slate-500">
                               {h % 4 === 0 ? `${h}h` : ""}
                             </span>
                           </div>
