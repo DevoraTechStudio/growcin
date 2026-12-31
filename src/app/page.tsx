@@ -1234,38 +1234,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ========================================================================= */}
-      {/* 17. REGIONAL PRESENCE                                                     */}
-      {/* ========================================================================= */}
-      <section id="cities" className="py-16 sm:py-20 bg-[#FAF8FD] border-t border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="h-px w-6 bg-purple-400" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#A855F7]">
-              Regional Presence
-            </span>
-            <span className="h-px w-6 bg-purple-400" />
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-3">
-            Supporting Performance Teams Across Gujarat &amp; India
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-8">
-            Helping D2C, B2B, and real estate advertisers spot wasted Meta spend early and qualify leads faster.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-4xl mx-auto">
-            {["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Gandhinagar", "Bhavnagar", "Jamnagar"].map((city) => (
-              <span
-                key={city}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-purple-100 text-xs font-semibold text-slate-700 shadow-xs hover:border-[#A855F7] hover:text-[#A855F7] transition-all cursor-default"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7]" />
-                {city}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   )
 }
