@@ -2,35 +2,92 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { motion } from "framer-motion"
 import { AuditWalkthrough } from "@/components/marketing/AuditWalkthrough"
-import { cn } from "@/lib/utils"
+
+const PIPELINE_STAGES = [
+  {
+    step: "01",
+    icon: "link",
+    scope: "Read-Only",
+    title: "Account Connection",
+    desc: "Link your Meta ad account using standard analyst/read-only permissions. No write access is requested during your audit or Entry plan.",
+  },
+  {
+    step: "02",
+    icon: "database",
+    scope: "Read-Only",
+    title: "30-Day Data Ingestion",
+    desc: "Growcin pulls campaign, ad set, creative, placement, and hourly spend telemetry from the past 30 days to establish clean rolling baselines.",
+  },
+  {
+    step: "03",
+    icon: "monitoring",
+    scope: "Read-Only",
+    title: "Continuous Monitoring",
+    desc: "Active campaigns are re-evaluated regularly for spend velocity, frequency creep, click decay, and unexpected drops in recorded conversions.",
+  },
+  {
+    step: "04",
+    icon: "troubleshoot",
+    scope: "Read-Only",
+    title: "Anomaly & Drift Detection",
+    desc: "Rather than panicking over one noisy afternoon, our checks compare short-term swings against multi-week averages and minimum lead counts.",
+  },
+  {
+    step: "05",
+    icon: "priority_high",
+    scope: "Read-Only",
+    title: "Spend-at-Risk Scoring",
+    desc: "Every warning is ranked by estimated budget exposure so agencies open the highest-risk client account first instead of checking tabs alphabetically.",
+  },
+  {
+    step: "06",
+    icon: "description",
+    scope: "Read-Only",
+    title: "Three-Part Decision Briefs",
+    desc: "Each issue arrives with what changed, the likely cause backed by supporting metrics, and a single recommended edit for your buyer to review.",
+  },
+  {
+    step: "07",
+    icon: "pause_circle",
+    scope: "Opt-In Only",
+    title: "CPA Pause Guardrails",
+    desc: "Available strictly on Starter and Agency plans when you switch them on. If an ad set passes your max CPA cap, Growcin pauses it and logs the trigger.",
+  },
+  {
+    step: "08",
+    icon: "history",
+    scope: "Every Plan",
+    title: "Audit History & Reporting",
+    desc: "Keep timestamped records of every detected alert, rule trigger, and weekly summary—ready to share with clients or internal stakeholders.",
+  },
+]
 
 const PLATFORM_FAQS = [
   {
-    title: "Do I need to replace Meta Ads Manager to use Growcin?",
+    title: "Does Growcin replace Meta Ads Manager?",
     content:
-      "No. Growcin connects to your existing ad accounts and layers intelligent surveillance on top. Your team keeps full access to Meta Ads Manager.",
+      "No. You keep launching campaigns, managing creative uploads, and controlling billing inside Meta Ads Manager. Growcin adds a focused monitoring and triage layer beside it.",
   },
   {
-    title: "How long does setup take?",
+    title: "What permissions are needed for the audit and Entry plan?",
     content:
-      "Most teams connect their account in under 2 minutes with read-only OAuth. Growcin immediately runs a 30-day lookback analysis.",
+      "Strictly read-only access. Growcin cannot change budgets, pause ads, edit audiences, or publish copy during the free audit or on the Entry plan.",
   },
   {
-    title: "What guardrails and rules can I set?",
+    title: "How do opt-in CPA guardrails differ from recommendations?",
     content:
-      "You can define maximum CPA thresholds, budget caps, creative fatigue sensitivity, and WhatsApp qualification criteria.",
+      "Recommendations (like shifting dayparts or refreshing a video hook) are always reviewed and applied by a human. Opt-in CPA guardrails are simple pause thresholds available on Starter and Agency plans that only act when you enable them.",
   },
   {
-    title: "Can agencies manage multiple client accounts?",
+    title: "Can agencies monitor multiple client accounts in one queue?",
     content:
-      "Yes. Growcin is built for multi-account agency operations with centralized visibility, account-level rules, and client-ready reporting.",
+      "Yes. Starter supports up to 3 Meta ad accounts, Agency supports 15 accounts with white-label client reporting, and Enterprise supports unlimited accounts.",
   },
   {
-    title: "Which channels does Growcin support?",
+    title: "Do WhatsApp and Instagram automation require turning on auto-pause?",
     content:
-      "Growcin actively monitors Meta (Facebook & Instagram), with automated lead qualification across WhatsApp, Instagram DMs, and website chat.",
+      "No. Messaging and lead qualification modules on Agency and Enterprise operate independently from Meta ad-account guardrails—you choose which modules to connect.",
   },
 ]
 
@@ -38,9 +95,9 @@ export default function PlatformPage() {
   return (
     <div className="flex flex-col w-full overflow-hidden">
       {/* ========================================================================= */}
-      {/* 1. HERO SECTION                                                           */}
+      {/* 1. HERO                                                                   */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden pt-36 pb-20 lg:pt-48 lg:pb-28 bg-[linear-gradient(180deg,#FBF9FF_0%,#FFFFFF_40%,#FBF9FE_100%)]">
+      <section className="relative overflow-hidden pt-36 pb-20 lg:pt-48 lg:pb-24 bg-[linear-gradient(180deg,#FBF9FF_0%,#FFFFFF_40%,#FBF9FE_100%)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-40 left-1/2 h-[700px] w-[1100px] -translate-x-1/2"
@@ -54,20 +111,19 @@ export default function PlatformPage() {
           <div className="inline-flex items-center gap-2 rounded-full border border-purple-100 bg-white/80 px-3.5 py-1.5 shadow-sm backdrop-blur-sm mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-[#A855F7]" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-purple-900">
-              Growcin Platform
+              Platform Architecture
             </span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.08] mb-6">
-            This Is What{" "}
+            How Growcin monitors Meta ads{" "}
             <span className="font-serif-accent italic font-normal text-[#A855F7]">
-              Happens
-            </span>{" "}
-            When Paid Ads Stop Being Manual
+              from scan to decision
+            </span>
           </h1>
 
           <p className="mx-auto max-w-2xl text-lg sm:text-xl text-slate-600 leading-relaxed mb-10">
-            Connect your accounts and replace panic with calm execution. 24/7 surveillance, instant budget leak detection, and automatic lead qualification.
+            See exactly how data moves from your read-only connection into ranked risk alerts, human-reviewed recommendations, and optional CPA guardrails.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -77,140 +133,93 @@ export default function PlatformPage() {
               rel="noopener noreferrer"
               className="px-8 py-4 bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-purple-700 hover:to-indigo-700 text-white font-semibold rounded-full shadow-lg shadow-purple-500/25 transition-all hover:-translate-y-0.5"
             >
-              Run My Free Audit
+              Get Free Read-Only Audit
             </a>
             <a
-              href="#architecture"
+              href="#pipeline"
               className="px-6 py-4 rounded-full border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 transition-colors"
             >
-              Explore Architecture
+              View 8-Stage Pipeline
             </a>
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. AUDIT WALKTHROUGH EMBEDDED                                             */}
+      {/* 2. ORIGINAL 5-STEP SAMPLE AUDIT WALKTHROUGH                               */}
       {/* ========================================================================= */}
       <AuditWalkthrough />
 
       {/* ========================================================================= */}
-      {/* 3. ARCHITECTURE DEEP DIVE                                                 */}
+      {/* 3. 8-STAGE MONITORING PIPELINE                                            */}
       {/* ========================================================================= */}
-      <section id="architecture" className="py-24 bg-white">
-        <div className="container mx-auto max-w-6xl px-6">
-          <div className="text-center max-w-3xl mx-auto mb-20">
+      <section id="pipeline" className="py-24 bg-white border-t border-slate-100">
+        <div className="container mx-auto max-w-7xl px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#A855F7] block mb-3">
-              Core Capabilities
+              End-to-End Pipeline
             </span>
-            <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight">
-              Manual Work Is Invisible{" "}
+            <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight">
+              Eight clear stages,{" "}
               <span className="font-serif-accent italic font-normal text-[#A855F7]">
-                Until It Breaks
+                zero black boxes
               </span>
             </h2>
-            <p className="mt-4 text-slate-600 text-lg">
-              A missed checkbox. A wrong bid. Small human errors compound into massive losses. The system prevents this by design, making the invisible visible.
+            <p className="mt-4 text-slate-600 text-base sm:text-lg">
+              Every diagnostic step is transparent—showing which stages strictly read data and where optional guardrail permissions begin.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Box 1 */}
-            <div className="p-6 sm:p-10 rounded-3xl bg-[#FAF8FD] border border-purple-100 flex flex-col justify-between">
-              <div>
-                <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4">
-                  account_tree
-                </span>
-                <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                  From Execution to Orchestration
-                </h3>
-                <p className="text-slate-600 leading-relaxed text-base">
-                  Same campaigns. Same goals. Less effort. Instead of manual monitoring, you set high-level performance boundaries and let the autonomous triage engine monitor variance around the clock.
-                </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PIPELINE_STAGES.map((stage) => (
+              <div
+                key={stage.step}
+                className="rounded-3xl bg-[#FAF8FD] border border-purple-100 p-6 flex flex-col justify-between hover:border-purple-300 transition-colors"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-xs font-bold text-[#A855F7]">STAGE {stage.step}</span>
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white border border-purple-100 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-600">
+                      {stage.scope}
+                    </span>
+                  </div>
+                  <span className="material-symbols-outlined text-2xl text-[#A855F7] mb-3">
+                    {stage.icon}
+                  </span>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">{stage.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{stage.desc}</p>
+                </div>
               </div>
-              <div className="mt-8 pt-6 border-t border-purple-100/60 flex items-center justify-between text-xs text-slate-500 font-mono">
-                <span>STATUS: ACTIVE</span>
-                <span className="text-[#A855F7] font-semibold">24/7 SURVEILLANCE</span>
-              </div>
-            </div>
-
-            {/* Box 2 */}
-            <div className="p-6 sm:p-10 rounded-3xl bg-[#FAF8FD] border border-purple-100 flex flex-col justify-between">
-              <div>
-                <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4">
-                  widgets
-                </span>
-                <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                  Campaigns Aren&apos;t Built They&apos;re Assembled
-                </h3>
-                <p className="text-slate-600 leading-relaxed text-base">
-                  Stop starting from zero. Assemble your campaigns from pre-verified modules that ensure structural integrity before a single dollar is spent.
-                </p>
-              </div>
-              <div className="mt-8 pt-6 border-t border-purple-100/60 flex items-center justify-between text-xs text-slate-500 font-mono">
-                <span>PRE-VERIFIED MODULES</span>
-                <span className="text-emerald-600 font-semibold">100% SPEC COMPLIANT</span>
-              </div>
-            </div>
-
-            {/* Box 3 */}
-            <div className="p-6 sm:p-10 rounded-3xl bg-[#FAF8FD] border border-purple-100 flex flex-col justify-between">
-              <div>
-                <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4">
-                  security
-                </span>
-                <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                  Nothing Runs Unchecked
-                </h3>
-                <p className="text-slate-600 leading-relaxed text-base">
-                  The system provides constant oversight. It doesn&apos;t get tired or miss details. Every action is verified against your core objectives, protecting your budget 24/7.
-                </p>
-              </div>
-              <div className="mt-8 pt-6 border-t border-purple-100/60 flex items-center justify-between text-xs text-slate-500 font-mono">
-                <span>CPA GUARDRAILS</span>
-                <span className="text-rose-600 font-semibold">ZERO BLOWOUTS</span>
-              </div>
-            </div>
-
-            {/* Box 4 */}
-            <div className="p-6 sm:p-10 rounded-3xl bg-[#FAF8FD] border border-purple-100 flex flex-col justify-between">
-              <div>
-                <span className="material-symbols-outlined text-3xl text-[#A855F7] mb-4">
-                  pause_circle
-                </span>
-                <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                  AI That Knows When Not to Act
-                </h3>
-                <p className="text-slate-600 leading-relaxed text-base">
-                  Restraint is our primary feature. Unnecessary adjustments create instability. The platform acts only when high-confidence statistical thresholds are met.
-                </p>
-              </div>
-              <div className="mt-8 pt-6 border-t border-purple-100/60 flex items-center justify-between text-xs text-slate-500 font-mono">
-                <span>RESTRAINT PRINCIPLE</span>
-                <span className="text-[#A855F7] font-semibold">MINIMAL VARIANCE</span>
-              </div>
-            </div>
+            ))}
           </div>
 
-          {/* Reporting Banner */}
-          <div className="mt-12 p-6 sm:p-12 rounded-3xl bg-slate-900 text-white shadow-xl">
+          {/* Reporting & Optional Channels Callout */}
+          <div className="mt-14 p-8 sm:p-12 rounded-3xl bg-slate-900 text-white shadow-xl grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-center">
             <div className="max-w-2xl">
               <span className="text-xs font-mono text-purple-400 uppercase tracking-widest block mb-2">
-                Executive Clarity
+                Optional Connected Modules
               </span>
-              <h3 className="text-3xl sm:text-4xl font-bold mb-4">
-                Reporting That Defends Decisions
+              <h3 className="text-2xl sm:text-3xl font-bold mb-3">
+                Pair campaign monitoring with faster lead follow-up
               </h3>
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
-                Clients don&apos;t want data. They want reassurance. Give them reports that explain the &apos;Why&apos; behind the &apos;What&apos; — turning potential tension into confidence.
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Agency and Enterprise plans can add WhatsApp, Instagram DM, website chat, and email qualification alongside monitoring—kept completely separate from your read-only ad diagnostics.
               </p>
-              <a
-                href="https://forms.gle/36tzEAi9VzfcBD9EA" target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#A855F7] text-white font-semibold text-sm hover:bg-purple-600 transition-colors"
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/pricing/"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#A855F7] text-white font-semibold text-sm hover:bg-purple-600 transition-colors whitespace-nowrap"
               >
-                <span>Preview Client Reports</span>
+                <span>Compare Plans</span>
                 <span className="material-symbols-outlined text-base">arrow_forward</span>
-              </a>
+              </Link>
+              <Link
+                href="/security/"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/25 text-white font-semibold text-sm hover:bg-white/10 transition-colors whitespace-nowrap"
+              >
+                Security Details
+              </Link>
             </div>
           </div>
         </div>
@@ -221,27 +230,23 @@ export default function PlatformPage() {
       {/* ========================================================================= */}
       <section className="py-20 bg-[#FAF8FD] border-t border-slate-100">
         <div className="container mx-auto max-w-4xl px-6">
-          <div className="text-center mb-16">
+          <div className="text-center mb-14">
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#A855F7] block mb-2">
               Common Questions
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">
-              Questions About the Platform.
+              Platform questions answered
             </h2>
           </div>
 
           <div className="space-y-4">
-            {PLATFORM_FAQS.map((faq, idx) => (
+            {PLATFORM_FAQS.map((faq) => (
               <div
-                key={idx}
-                className="p-6 rounded-2xl bg-white border border-slate-100 shadow-sm"
+                key={faq.title}
+                className="p-6 rounded-2xl bg-white border border-purple-100/70 shadow-xs"
               >
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">
-                  {faq.title}
-                </h3>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {faq.content}
-                </p>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">{faq.title}</h3>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{faq.content}</p>
               </div>
             ))}
           </div>

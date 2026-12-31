@@ -4,56 +4,167 @@ import * as React from "react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { LogoMarquee } from "@/components/marketing/LogoMarquee"
-import { ProductDashboard } from "@/components/marketing/ProductDashboard"
 import { HeroIntelligenceShowcase } from "@/components/marketing/DashboardCard"
-import { ComparisonTable } from "@/components/marketing/ComparisonTable"
+import { SampleAuditSection } from "@/components/marketing/SampleAuditSection"
 import { LiveSimulator } from "@/components/marketing/LiveSimulator"
+import { ComparisonTable } from "@/components/marketing/ComparisonTable"
+import { ProductDashboard } from "@/components/marketing/ProductDashboard"
 import { PLATFORMS } from "@/components/marketing/PlatformLogos"
 import { TestimonialCard } from "@/components/ui/TestimonialCard"
 import { cn } from "@/lib/utils"
 
-const CYCLING_WORDS = ["Revenue", "Profit", "Budget", "Pipeline", "Leads"]
+const HERO_ACCENT_WORDS = ["before calls.", "days earlier.", "without stress.", "before it burns."]
+
+const AUDIT_CHECKLIST = [
+  {
+    icon: "schedule",
+    title: "Dayparting & off-hour waste",
+    desc: "Spots hours consuming budget while generating zero or below-target inquiries.",
+  },
+  {
+    icon: "trending_up",
+    title: "Rising cost per lead (CPA drift)",
+    desc: "Flags gradual cost creep across 7-day and 28-day rolling windows before averages hide it.",
+  },
+  {
+    icon: "auto_awesome_motion",
+    title: "Creative burnout signals",
+    desc: "Reads frequency climb, falling click rates, and shrinking 3-second hook hold together.",
+  },
+  {
+    icon: "join_inner",
+    title: "Internal audience overlap",
+    desc: "Catches active ad sets bidding against each other for the exact same prospects.",
+  },
+  {
+    icon: "science",
+    title: "Learning-phase instability",
+    desc: "Highlights ad sets split too thin to collect steady weekly conversion signals.",
+  },
+  {
+    icon: "priority_high",
+    title: "Ranked fix queue",
+    desc: "Orders every issue by spend at risk so your team opens the highest-impact account first.",
+  },
+]
+
+const ONBOARDING_STEPS = [
+  {
+    step: "01",
+    title: "Connect in read-only mode",
+    desc: "Grant read-only visibility to your Meta ad account in under two minutes. No card needed, and Growcin cannot edit live ads.",
+  },
+  {
+    step: "02",
+    title: "Review ranked diagnostics",
+    desc: "Our engine scores your recent 30 days of spend across timing, creatives, audiences, and conversion volume—putting waste at the top.",
+  },
+  {
+    step: "03",
+    title: "Execute in Ads Manager",
+    desc: "Your media buyer applies the recommended fix directly inside Ads Manager—or turns on optional CPA pause guardrails on paid tiers.",
+  },
+]
+
+const BENCHMARK_NUMBERS = [
+  {
+    value: "~50",
+    label: "Weekly conversions per ad set",
+    detail:
+      "When budgets scatter across too many ad sets, delivery struggles to gather reliable learning data—pushing costs up unpredictably.",
+  },
+  {
+    value: "2.5–3x",
+    label: "Frequency watchpoint",
+    detail:
+      "Prospecting ads often show fatigue once frequency climbs past this zone and first-time viewer share falls below 70%.",
+  },
+  {
+    value: "1–5 AM",
+    label: "Common dead-spend window",
+    detail:
+      "Many local and lead-gen accounts continue paying for overnight clicks long after buyers and sales reps have logged off.",
+  },
+]
+
+const DIAGNOSTIC_GUIDES = [
+  {
+    tag: "Sample Diagnostic",
+    title: "Where Meta ad budgets silently leak during the week",
+    desc: "Walk through dayparting gaps, quiet overnight spend, overlap risk, and weak sample sizes inside our interactive five-step sample audit.",
+    href: "/#sample-audit",
+    cta: "Open sample audit",
+  },
+  {
+    tag: "Detection Logic",
+    title: "How we separate real CPA drift from daily noise",
+    desc: "Why reacting to a single expensive afternoon resets learning, and how rolling windows confirm genuine performance decline.",
+    href: "/methodology/",
+    cta: "Read methodology",
+  },
+  {
+    tag: "Platform Architecture",
+    title: "Turning raw Ads Manager tables into ranked decisions",
+    desc: "See how data ingestion, risk scoring, recommendation packages, and opt-in guardrails work together across multiple accounts.",
+    href: "/platform/",
+    cta: "Explore platform",
+  },
+  {
+    tag: "Feature Breakdown",
+    title: "CPA guardrails, fatigue scoring & lead qualification",
+    desc: "Understand what runs strictly read-only, what requires opt-in permission, and how Agency teams layer WhatsApp filtering on top.",
+    href: "/features/",
+    cta: "See all features",
+  },
+]
 
 const FAQS = [
   {
-    title: "How does budget risk detection work?",
+    title: "What do I actually receive in the free Meta ads audit?",
     content:
-      "Growcin monitors CPA movement, spend anomalies, creative fatigue, and lead quality signals across your Meta & Google campaigns. When budget is exposed to deteriorating sets, the platform flags the affected campaign early and explains what changed.",
+      "You get a prioritized diagnostic covering your last 30 days of campaign data—highlighting wasted off-hour spend, rising cost-per-lead drift, tired creatives, audience overlap, and thin conversion samples, ranked by budget exposure.",
   },
   {
-    title: "What is a CPA guardrail?",
+    title: "Is the initial audit strictly read-only?",
     content:
-      "A CPA guardrail is a maximum cost-per-lead threshold you set. When actual CPA moves beyond that threshold, Growcin surfaces the risk early so your team can review the campaign before spend compounds.",
+      "Yes. Both the free audit and the Entry plan run strictly read-only. Growcin analyzes performance data and surfaces recommendations, with zero ability to modify budgets, swap creatives, edit targeting, or publish ads.",
   },
   {
-    title: "How does creative fatigue monitoring work?",
+    title: "Can Growcin pause underperforming ads automatically?",
     content:
-      "The platform watches signals such as CTR decline, frequency increases, hook-rate decay, and CPA movement. When a creative starts deteriorating, it shows the likely cause and recommended next action.",
+      "Only if you turn it on. Optional CPA pause guardrails are available on Starter and Agency plans. You choose the maximum cost threshold, every automated pause is logged, and you always keep full override control in Ads Manager.",
   },
   {
-    title: "What does lead qualification do?",
+    title: "Does this replace Meta Ads Manager?",
     content:
-      "Every lead passes through an AI qualification layer. The platform asks pre-set questions via chatbot, and only routes high-intent leads to your sales team.",
+      "No. You continue launching campaigns, managing billing, and making final edits in Ads Manager. Growcin sits beside it as a dedicated monitoring and triage layer so problems surface before they turn into expensive reports.",
   },
   {
-    title: "Does Growcin replace my Meta Ads Manager?",
+    title: "How is Growcin different from native Meta notifications?",
     content:
-      "No. Growcin connects to your existing Meta Ads Manager account — it does not replace it. You keep full access to Ads Manager while adding a campaign intelligence layer on top.",
+      "Native notifications tell you that a metric moved or delivery shifted. Growcin links the symptom to its likely cause—comparing frequency, click decay, overlap, and timing—so your buyer knows what to check next without digging through ten tabs.",
   },
   {
-    title: "Why not just use Meta alerts?",
+    title: "What exactly is CPA drift?",
     content:
-      "Meta alerts tell you something happened. Growcin adds context by explaining why it happened, which campaigns are affected, and what action your team should consider next.",
+      "CPA drift is a steady upward climb in cost per lead or acquisition over several days while spend stays roughly flat. Because daily numbers look normal, it often slips past weekly reviews until a campaign has already overspent its target.",
+  },
+  {
+    title: "Which ad channels and messaging apps are supported?",
+    content:
+      "Core monitoring focuses on Meta Ads (Facebook and Instagram). On Agency and Enterprise plans, teams can also layer AI lead qualification across WhatsApp, Instagram DMs, website chat, and email follow-up.",
+  },
+  {
+    title: "How does Growcin pricing work?",
+    content:
+      "Connecting an account for your read-only audit is free with no card required. Paid plans start at $89/month for one brand (Entry), $161/month for three ad accounts with opt-in guardrails (Starter), and $549/month for up to 15 accounts with WhatsApp qualification (Agency).",
+  },
+  {
+    title: "Can my agency media buyer connect a client account for me?",
+    content:
+      "Yes. Anyone who already holds standard view/analyst access to the Meta Business Manager account can link it for a read-only audit without needing full admin billing rights.",
   },
 ]
-
-const STATS_DATA = [
-  { value: "24/7", label: "Continuous signal monitoring" },
-  { value: "99.9%", label: "Platform uptime reliability" },
-  { value: "< 2 hrs", label: "Average time to first signal" },
-  { value: "$18M+", label: "Ad spend monitored monthly" },
-]
-
 
 export default function Home() {
   const [wordIndex, setWordIndex] = React.useState(0)
@@ -63,66 +174,105 @@ export default function Home() {
 
   React.useEffect(() => {
     const timer = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % CYCLING_WORDS.length)
-    }, 2600)
+      setWordIndex((prev) => (prev + 1) % HERO_ACCENT_WORDS.length)
+    }, 2800)
     return () => clearInterval(timer)
   }, [])
 
   return (
     <div className="flex flex-col w-full overflow-hidden">
+      {/* Homepage-only structured data (Organization & WebSite remain global in layout.tsx) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "SoftwareApplication",
+                "@id": "https://www.growcin.com/#software",
+                name: "Growcin",
+                applicationCategory: "BusinessApplication",
+                applicationSubCategory: "MarketingAutomation",
+                operatingSystem: "Web",
+                url: "https://www.growcin.com/",
+                description:
+                  "Meta Ads monitoring platform that detects CPA drift, creative fatigue, off-hour spend waste, and audience overlap—read-only by default, with optional opt-in CPA guardrails and lead qualification.",
+                publisher: { "@id": "https://www.growcin.com/about/facts/#organization" },
+                offers: [
+                  { "@type": "Offer", name: "Free Audit", price: "0", priceCurrency: "USD" },
+                  { "@type": "Offer", name: "Entry", price: "89", priceCurrency: "USD" },
+                  { "@type": "Offer", name: "Starter", price: "161", priceCurrency: "USD" },
+                  { "@type": "Offer", name: "Agency", price: "549", priceCurrency: "USD" },
+                ],
+              },
+              {
+                "@type": "FAQPage",
+                "@id": "https://www.growcin.com/#faq",
+                mainEntity: FAQS.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.title,
+                  acceptedAnswer: { "@type": "Answer", text: faq.content },
+                })),
+              },
+            ],
+          }),
+        }}
+      />
       {/* ========================================================================= */}
-      {/* 1. HERO SECTION WITH EXACT BACKGROUND ORBS & TYPOGRAPHY                   */}
+      {/* 1. HERO SECTION — CLEAR META ADS MONITORING POSITIONING                   */}
       {/* ========================================================================= */}
       <section className="relative overflow-hidden pt-24 sm:pt-36 lg:pt-44 pb-12 sm:pb-16 lg:pb-24">
-        {/* Background Grid & Ambient Orbs */}
         <div className="absolute inset-0 hero-grid-pattern pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-b from-purple-50/60 via-white to-white pointer-events-none" />
         <div className="absolute top-20 left-[10%] w-[400px] h-[400px] bg-gradient-to-br from-purple-200/30 to-violet-300/20 rounded-full blur-[100px] animate-orb-1 pointer-events-none" />
         <div className="absolute top-40 right-[5%] w-[350px] h-[350px] bg-gradient-to-bl from-fuchsia-200/25 to-purple-200/15 rounded-full blur-[90px] animate-orb-2 pointer-events-none" />
-        <div className="absolute bottom-20 left-[30%] w-[300px] h-[300px] bg-gradient-to-tr from-indigo-100/20 to-purple-100/10 rounded-full blur-[80px] animate-orb-1 pointer-events-none" />
 
         <div className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-          <div className="grid lg:grid-cols-[1fr_0.9fr] gap-12 lg:gap-16 items-center">
-            {/* Left Content Column */}
-            <div className="space-y-8 lg:text-left text-center">
-              {/* Badge */}
+          <div className="grid lg:grid-cols-[1.05fr_0.9fr] gap-12 lg:gap-16 items-center">
+            {/* Left Column */}
+            <div className="space-y-7 lg:text-left text-center">
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-100 shadow-sm">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500" />
                 </span>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-purple-700">
-                  Meta Campaign Intelligence
+                  Meta Ads Monitoring &amp; Diagnostics
                 </span>
               </div>
 
-              {/* Exact H1 Title with Instrument Serif accent */}
-              <h1 className="text-[30px] xs:text-[36px] sm:text-[44px] md:text-[52px] lg:text-[56px] xl:text-[64px] font-bold leading-[1.08] tracking-tight text-slate-900">
-                Your campaigns<br className="hidden sm:block" /> are leaking<br />
-                <span className="inline-block overflow-hidden align-bottom" style={{ height: "1.2em", verticalAlign: "bottom" }}>
+              <h1 className="text-[30px] sm:text-[42px] md:text-[50px] lg:text-[54px] xl:text-[60px] font-bold leading-[1.08] tracking-tight text-slate-900">
+                Meta ads monitoring
+                <br />
+                that catches waste
+                <br />
+                <span
+                  className="inline-block overflow-hidden align-bottom"
+                  style={{ height: "1.22em", verticalAlign: "bottom" }}
+                >
                   <AnimatePresence mode="wait">
                     <motion.span
-                      key={CYCLING_WORDS[wordIndex]}
-                      initial={{ y: 35, opacity: 0 }}
+                      key={HERO_ACCENT_WORDS[wordIndex]}
+                      initial={{ y: 32, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -35, opacity: 0 }}
+                      exit={{ y: -32, opacity: 0 }}
                       transition={{ duration: 0.35, ease: "easeInOut" }}
                       className="inline-block font-serif-accent italic font-normal text-[#A855F7]"
-                      style={{ fontSize: "1.18em" }}
+                      style={{ fontSize: "1.1em" }}
                     >
-                      {CYCLING_WORDS[wordIndex]}
+                      {HERO_ACCENT_WORDS[wordIndex]}
                     </motion.span>
                   </AnimatePresence>
                 </span>
               </h1>
 
-              {/* Subheading */}
-              <p className="text-base md:text-lg text-slate-500 max-w-xl leading-relaxed lg:mx-0 mx-auto">
-                While others target by age and interest, we read real buying behaviour &mdash; so your ads reach people already in motion, not people who might be someday.
+              <p className="text-base md:text-lg text-slate-600 max-w-xl leading-relaxed lg:mx-0 mx-auto">
+                Growcin watches your Facebook and Instagram campaigns around the clock—flagging rising lead costs, tired creatives, and unproductive hours with clear next steps before budget drains away.
               </p>
 
-              {/* Button CTAs */}
-              <div className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4 pt-2">
+              {/* Primary & Secondary CTAs */}
+              <div className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4 pt-1">
                 <a
                   href="https://forms.gle/36tzEAi9VzfcBD9EA"
                   target="_blank"
@@ -130,47 +280,47 @@ export default function Home() {
                   className="group relative pl-7 pr-2 py-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white text-base font-semibold rounded-full shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/35 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-3 overflow-hidden cursor-pointer"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer pointer-events-none" />
-                  <span className="relative z-10">Audit My Campaigns</span>
+                  <span className="relative z-10">Get Free Read-Only Audit</span>
                   <div className="relative z-10 w-9 h-9 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-white/30 group-hover:rotate-45 transition-all duration-300">
                     <span className="material-symbols-outlined text-[18px]">arrow_outward</span>
                   </div>
                 </a>
 
                 <Link
-                  href="#product"
-                  className="group flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-purple-600 transition-colors duration-300"
+                  href="#sample-audit"
+                  className="group flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-purple-600 transition-colors duration-300"
                 >
                   <span className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center group-hover:border-purple-300 group-hover:bg-purple-50 transition-all duration-300">
-                    <span className="material-symbols-outlined text-[14px] text-purple-500">play_arrow</span>
+                    <span className="material-symbols-outlined text-[16px] text-purple-500">visibility</span>
                   </span>
-                  See how it works
+                  View sample audit
                 </Link>
               </div>
 
-              {/* Bullets */}
-              <div className="flex flex-wrap items-center lg:justify-start justify-center gap-x-4 gap-y-2 text-xs text-slate-400 font-medium pt-2">
+              {/* Trust Badges */}
+              <div className="flex flex-wrap items-center lg:justify-start justify-center gap-x-4 gap-y-2 text-xs text-slate-500 font-medium pt-1">
                 <div className="flex items-center">
                   <span className="material-symbols-outlined text-sm align-middle mr-1 text-emerald-500">check_circle</span>
-                  Real behaviour signals
+                  Read-only audit
                 </div>
                 <div className="hidden sm:block text-slate-200">|</div>
                 <div className="flex items-center">
                   <span className="material-symbols-outlined text-sm align-middle mr-1 text-emerald-500">check_circle</span>
-                  Not demographics
+                  No card required
                 </div>
                 <div className="hidden sm:block text-slate-200">|</div>
                 <div className="flex items-center">
                   <span className="material-symbols-outlined text-sm align-middle mr-1 text-emerald-500">check_circle</span>
-                  CPA Guardrails Built In
+                  Zero changes to live ads
                 </div>
               </div>
 
-              <p className="text-[13px] text-slate-400 pt-1 lg:text-left text-center">
-                Free Meta account audit &middot; No credit card &middot; Results in 24 hours
+              <p className="text-[13px] text-slate-400 lg:text-left text-center">
+                Built for performance agencies &amp; growing brands &middot; Diagnostics in 24 hours
               </p>
             </div>
 
-            {/* Right Floating Cards Visual */}
+            {/* Right Visual Showcase */}
             <div className="relative mt-6 lg:mt-0">
               <HeroIntelligenceShowcase />
             </div>
@@ -179,505 +329,451 @@ export default function Home() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. DUAL-TRACK CONTINUOUS LOGO MARQUEE                                      */}
+      {/* 2. BRAND LOGO MARQUEE                                                     */}
       {/* ========================================================================= */}
       <LogoMarquee />
 
       {/* ========================================================================= */}
-      {/* 3. "AGENCIES AND SERIOUS OPERATORS DON'T SCALE MANUALLY"                   */}
+      {/* 3. INTERACTIVE 5-STEP SAMPLE AUDIT (ORIGINAL GROWCIN DATA)                */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden bg-[#FDFBFF] py-20 lg:py-28">
-        <div className="absolute left-0 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-purple-500/5 blur-3xl" />
-        <div className="absolute bottom-0 right-0 h-96 w-96 translate-x-1/3 rounded-full bg-purple-500/5 blur-3xl" />
+      <SampleAuditSection />
 
+      {/* ========================================================================= */}
+      {/* 4. THREE SILENT BUDGET DRAINS                                             */}
+      {/* ========================================================================= */}
+      <section className="relative overflow-hidden bg-white py-20 lg:py-28">
         <div className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-          <div className="text-center mb-16 sm:mb-20 max-w-5xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 sm:mb-6 text-slate-900 leading-[1.1]">
-              Agencies And Serious Operators<br />
-              Don&apos;t Scale{" "}
+          <div className="text-center mb-14 sm:mb-16 max-w-4xl mx-auto">
+            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#A855F7] block mb-4">
+              Why Manual Reviews Fall Behind
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-5 text-slate-900 leading-[1.1]">
+              Most ad losses hide between{" "}
               <span className="font-serif-accent italic font-normal text-[#A855F7]">
-                Manually
+                weekly check-ins
               </span>
             </h2>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-400 max-w-2xl mx-auto leading-relaxed mt-6 sm:mt-8">
-              It starts with a spreadsheet. Then a script. Then a shattered team.<br />
-              We built the destination you&apos;re trying to reach.
+            <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              By the time a spreadsheet report arrives on Monday morning, weak ad sets have already spent days compounding higher lead costs.
             </p>
           </div>
 
-          <div className="relative mt-8 sm:mt-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 relative z-10">
-              {/* The CPA Creep */}
-              <div className="flex flex-col gap-4 group">
-                <div className="bg-white rounded-[2rem] p-6 sm:p-8 border border-slate-100 hover:border-[#A855F7]/50 transition-all duration-500 h-full shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-                  <div className="flex justify-between items-start mb-10">
-                    <div className="space-y-1">
-                      <h3 className="font-bold text-slate-900 tracking-tight text-base">The CPA Creep</h3>
-                      <p className="text-slate-400 text-[9px] font-mono uppercase tracking-[0.2em]">
-                        Metric: Efficiency Drift
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-bold px-3 py-1 bg-purple-50 text-[#A855F7] rounded-full border border-purple-100 font-mono">
-                      +5.2% DRIFT
-                    </span>
-                  </div>
-                  <div className="relative h-20 mb-6 w-full flex items-end pb-1">
-                    <div className="w-full flex items-end gap-2">
-                      <div className="flex-[1.2] bg-slate-100 h-[18px] rounded-sm" />
-                      <div className="flex-[1.8] bg-slate-100 h-[36px] rounded-sm" />
-                      <div className="flex-[1.6] bg-slate-100 h-[24px] rounded-sm" />
-                      <div className="flex-[2] bg-slate-100 h-[44px] rounded-sm" />
-                      <div className="flex-[1.6] bg-[#A855F7]/80 h-[56px] rounded-sm" />
-                    </div>
-                  </div>
-                  <p className="text-slate-500 text-[13px] leading-relaxed">
-                    Micro-fluctuations across high-spend sets. Undetectable by manual review until budget exhaustion.
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            {/* Leak 1 */}
+            <div className="bg-[#FDFBFF] rounded-[2rem] p-6 sm:p-8 border border-purple-100/80 hover:border-[#A855F7]/50 transition-all duration-300 shadow-xs">
+              <div className="flex justify-between items-start mb-8">
+                <div className="space-y-1">
+                  <h3 className="font-bold text-slate-900 tracking-tight text-lg">Gradual Cost Creep</h3>
+                  <p className="text-slate-400 text-[10px] font-mono uppercase tracking-[0.18em]">
+                    Signal: CPA Drift
                   </p>
                 </div>
+                <span className="text-[10px] font-bold px-3 py-1 bg-purple-50 text-[#A855F7] rounded-full border border-purple-100 font-mono">
+                  +6.4% / DAY
+                </span>
               </div>
+              <div className="relative h-20 mb-6 w-full flex items-end pb-1">
+                <div className="w-full flex items-end gap-2">
+                  <div className="flex-1 bg-slate-200/70 h-[20px] rounded-xs" />
+                  <div className="flex-1 bg-slate-200/80 h-[30px] rounded-xs" />
+                  <div className="flex-1 bg-purple-200 h-[40px] rounded-xs" />
+                  <div className="flex-1 bg-purple-300 h-[52px] rounded-xs" />
+                  <div className="flex-1 bg-[#A855F7] h-[64px] rounded-xs" />
+                </div>
+              </div>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Small day-to-day increases rarely trigger panic on their own—yet two weeks later your cost per lead sits 40% above goal.
+              </p>
+            </div>
 
-              {/* Invisible Fatigue */}
-              <div className="flex flex-col gap-4 group">
-                <div className="bg-white rounded-[2rem] p-6 sm:p-8 border border-slate-100 hover:border-[#A855F7]/50 transition-all duration-500 h-full shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-                  <div className="flex justify-between items-start mb-10">
-                    <div className="space-y-1">
-                      <h3 className="font-bold text-slate-900 tracking-tight text-base">Invisible Fatigue</h3>
-                      <p className="text-slate-400 text-[9px] font-mono uppercase tracking-[0.2em]">
-                        Metric: Creative Health
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-bold px-3 py-1 bg-purple-50 text-[#A855F7] rounded-full border border-purple-100 font-mono">
-                      FREQ &gt; 3.8
-                    </span>
-                  </div>
-                  <div className="h-12 mb-8 flex items-center justify-center">
-                    <svg className="w-full h-10" viewBox="0 0 100 20" preserveAspectRatio="none">
-                      <path
-                        d="M0 5 Q 25 5, 50 10 T 100 18"
-                        fill="none"
-                        stroke="#A855F7"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeDasharray="1 6"
-                      />
-                    </svg>
-                  </div>
-                  <p className="text-slate-500 text-[13px] leading-relaxed">
-                    Audience saturation triggers CTR decay. Spend remains constant while conversion probability drops.
+            {/* Leak 2 */}
+            <div className="bg-[#FDFBFF] rounded-[2rem] p-6 sm:p-8 border border-purple-100/80 hover:border-[#A855F7]/50 transition-all duration-300 shadow-xs">
+              <div className="flex justify-between items-start mb-8">
+                <div className="space-y-1">
+                  <h3 className="font-bold text-slate-900 tracking-tight text-lg">Silent Creative Burnout</h3>
+                  <p className="text-slate-400 text-[10px] font-mono uppercase tracking-[0.18em]">
+                    Signal: Fatigue Curve
                   </p>
                 </div>
+                <span className="text-[10px] font-bold px-3 py-1 bg-purple-50 text-[#A855F7] rounded-full border border-purple-100 font-mono">
+                  FREQ &gt; 3.5
+                </span>
               </div>
+              <div className="h-20 mb-6 flex items-center justify-center">
+                <svg className="w-full h-12" viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <path
+                    d="M0 4 Q 28 6, 52 13 T 100 21"
+                    fill="none"
+                    stroke="#A855F7"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeDasharray="2 5"
+                  />
+                </svg>
+              </div>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                When the same audience sees one video repeatedly, click-through slides and hook hold fades while spend keeps flowing unchanged.
+              </p>
+            </div>
 
-              {/* The Silent Drop */}
-              <div className="flex flex-col gap-4 group">
-                <div className="bg-white rounded-[2rem] p-6 sm:p-8 border border-slate-100 hover:border-[#A855F7]/50 transition-all duration-500 h-full shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-                  <div className="flex justify-between items-start mb-10">
-                    <div className="space-y-1">
-                      <h3 className="font-bold text-slate-900 tracking-tight text-base">The Silent Drop</h3>
-                      <p className="text-slate-400 text-[9px] font-mono uppercase tracking-[0.2em]">
-                        Metric: Attribution Link
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-bold px-3 py-1 bg-purple-50 text-[#A855F7] rounded-full border border-purple-100 font-mono">
-                      -40% ROI
-                    </span>
-                  </div>
-                  <div className="h-12 mb-8 flex flex-col justify-end pb-2 gap-2">
-                    <div className="w-full h-[2px] bg-slate-200 rounded-full" />
-                    <div className="w-full h-[2px] bg-purple-100 rounded-full" />
-                  </div>
-                  <p className="text-slate-500 text-[13px] leading-relaxed">
-                    Backend tracking failure causes optimization towards ghost conversions. Immediate capital drain.
+            {/* Leak 3 */}
+            <div className="bg-[#FDFBFF] rounded-[2rem] p-6 sm:p-8 border border-purple-100/80 hover:border-[#A855F7]/50 transition-all duration-300 shadow-xs">
+              <div className="flex justify-between items-start mb-8">
+                <div className="space-y-1">
+                  <h3 className="font-bold text-slate-900 tracking-tight text-lg">Tracking &amp; Auction Breaks</h3>
+                  <p className="text-slate-400 text-[10px] font-mono uppercase tracking-[0.18em]">
+                    Signal: Event Drop
                   </p>
                 </div>
+                <span className="text-[10px] font-bold px-3 py-1 bg-purple-50 text-[#A855F7] rounded-full border border-purple-100 font-mono">
+                  LOW SIGNAL
+                </span>
               </div>
+              <div className="h-20 mb-6 flex flex-col justify-center gap-3">
+                <div className="w-full h-1.5 bg-slate-200 rounded-full" />
+                <div className="w-2/3 h-1.5 bg-purple-200 rounded-full" />
+                <div className="w-1/3 h-1.5 bg-rose-300 rounded-full" />
+              </div>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                A broken pixel or misfiring lead event pushes optimization toward empty clicks—burning real budget over a single weekend.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. REAL ESTATE AGENCY RUNNING 22 META CAMPAIGNS                            */}
+      {/* 5. WORKED ALERT EXAMPLE (ORIGINAL SCENARIO)                               */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden bg-[#FDFBFF] py-20 lg:py-32">
-        <div className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-          <div className="mx-auto mb-16 sm:mb-20 max-w-5xl text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-4 sm:mb-6">
-              A Real Estate Agency Running{" "}
+      <section className="relative overflow-hidden bg-[#FDFBFF] py-20 lg:py-28 border-t border-purple-100/60">
+        <div className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+          <div className="mx-auto mb-12 sm:mb-16 max-w-3xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white border border-purple-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-purple-700 mb-4">
+              Illustrative Alert Walkthrough
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-slate-900">
+              How a lead-gen account slipped from{" "}
               <span className="font-serif-accent italic font-normal text-[#A855F7]">
-                22 Meta Campaigns.
-              </span>
+                $14 to $21 CPL
+              </span>{" "}
+              in two weeks
             </h2>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-400 max-w-2xl mx-auto leading-relaxed">
-              CPA drifted from $10 to $16 &mdash; silently, over 18 days.
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              An illustrative agency portfolio managing 18 active Meta ad sets—showing why early context beats finding out on a client call.
             </p>
           </div>
 
-          <div className="mx-auto">
-            <div className="rounded-[2rem] border border-slate-100 bg-white/80 p-5 sm:p-8 md:p-12 shadow-[0_18px_50px_-24px_rgba(15,23,42,0.35)] backdrop-blur mb-6">
-              <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-6 md:gap-10 items-start">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-purple-50">
-                  <span className="material-symbols-outlined text-2xl text-[#A855F7]">analytics</span>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold tracking-tight text-slate-950 mb-4">The Situation</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <p className="text-base leading-relaxed text-slate-600">
-                      The creative had not changed. The targeting had not changed. But frequency had moved from{" "}
-                      <span className="font-semibold text-slate-900">1.8 to 4.3</span> and hook rate had dropped{" "}
-                      <span className="font-semibold text-slate-900">31%</span> &mdash; signals that were visible in the data the whole time.
-                    </p>
-                    <p className="text-base leading-relaxed text-slate-600">
-                      Growcin flagged the drift on day two. The campaign was paused, the creative rotated, and spend was shifted to the two performing ad sets before the client saw a single report.
-                    </p>
-                  </div>
-                  <div className="mt-6 inline-flex items-center gap-3 rounded-2xl bg-purple-50/80 border border-purple-100 px-4 py-3">
-                    <span className="material-symbols-outlined text-[#A855F7] text-lg">check_circle</span>
-                    <span className="text-sm font-medium text-slate-700">
-                      Proactive intervention, not reactive damage control
-                    </span>
-                  </div>
-                </div>
+          <div className="rounded-[2rem] border border-purple-100 bg-white p-6 sm:p-10 shadow-[0_18px_50px_-24px_rgba(15,23,42,0.2)] mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">What looked fine on the surface</p>
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  Daily spend stayed steady. Landing-page speed did not drop. Audience settings stayed untouched. Yet over 14 days, frequency crept from <strong className="text-slate-900">1.7 to 3.9</strong> while 3-second hook hold declined <strong className="text-slate-900">27%</strong>.
+                </p>
               </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="group rounded-[2rem] border border-slate-100 bg-white/80 p-6 shadow-[0_18px_50px_-24px_rgba(15,23,42,0.35)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_-30px_rgba(124,58,237,0.15)] text-center">
-                <div className="bg-purple-100 text-[#A855F7] inline-flex items-center justify-center px-4 py-1.5 rounded-full text-sm font-bold mb-4 font-mono">
-                  Day 2
-                </div>
-                <p className="text-base font-semibold text-slate-900 mb-1">Flagged before client noticed</p>
-                <p className="text-sm text-slate-500 leading-relaxed">Proactive intervention, not reactive damage control.</p>
-              </div>
-
-              <div className="group rounded-[2rem] border border-slate-100 bg-white/80 p-6 shadow-[0_18px_50px_-24px_rgba(15,23,42,0.35)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_-30px_rgba(124,58,237,0.15)] text-center">
-                <div className="bg-purple-100 text-[#A855F7] inline-flex items-center justify-center px-4 py-1.5 rounded-full text-sm font-bold mb-4 font-mono">
-                  $140K
-                </div>
-                <p className="text-base font-semibold text-slate-900 mb-1">Estimated spend saved</p>
-                <p className="text-sm text-slate-500 leading-relaxed">Prevented from bleeding into a failing ad set.</p>
-              </div>
-
-              <div className="group rounded-[2rem] border border-slate-100 bg-white/80 p-6 shadow-[0_18px_50px_-24px_rgba(15,23,42,0.35)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_-30px_rgba(124,58,237,0.15)] text-center">
-                <div className="bg-purple-100 text-[#A855F7] inline-flex items-center justify-center px-4 py-1.5 rounded-full text-sm font-bold mb-4 font-mono">
-                  0
-                </div>
-                <p className="text-base font-semibold text-slate-900 mb-1">Client escalations that month</p>
-                <p className="text-sm text-slate-500 leading-relaxed">Trust maintained through silent optimization.</p>
+              <div className="space-y-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A855F7]">How the monitoring layer responded</p>
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  Growcin surfaced the drift on day three with the root cause attached. The buyer rotated in a fresh hook and shifted spend into the two healthier ad sets well before monthly reporting.
+                </p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ========================================================================= */}
-      {/* 5. WHAT YOUR TEAM SEES BEFORE MONEY LEAKS                                  */}
-      {/* ========================================================================= */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-4">
-              What Your Team Sees{" "}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-16">
+            <div className="rounded-2xl border border-purple-100 bg-white p-6 text-center shadow-xs">
+              <div className="inline-flex rounded-full bg-purple-100 px-3.5 py-1 text-xs font-bold text-[#A855F7] font-mono mb-3">
+                Day 3
+              </div>
+              <p className="font-bold text-slate-900 mb-1">Early warning surfaced</p>
+              <p className="text-xs text-slate-500">Caught days ahead of the weekly client review.</p>
+            </div>
+            <div className="rounded-2xl border border-purple-100 bg-white p-6 text-center shadow-xs">
+              <div className="inline-flex rounded-full bg-purple-100 px-3.5 py-1 text-xs font-bold text-[#A855F7] font-mono mb-3">
+                $6,400/mo
+              </div>
+              <p className="font-bold text-slate-900 mb-1">Illustrative spend protected</p>
+              <p className="text-xs text-slate-500">Kept out of a deteriorating ad set once rotated.</p>
+            </div>
+            <div className="rounded-2xl border border-purple-100 bg-white p-6 text-center shadow-xs">
+              <div className="inline-flex rounded-full bg-purple-100 px-3.5 py-1 text-xs font-bold text-[#A855F7] font-mono mb-3">
+                1 queue
+              </div>
+              <p className="font-bold text-slate-900 mb-1">Ranked by budget exposure</p>
+              <p className="text-xs text-slate-500">No tab-hopping across 18 separate ad sets.</p>
+            </div>
+          </div>
+
+          {/* 3-Part Alert Anatomy */}
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
+              Every alert arrives as a{" "}
               <span className="font-serif-accent italic font-normal text-[#A855F7]">
-                Before Money Leaks
+                three-part brief
               </span>
-            </h2>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-400 max-w-2xl mx-auto leading-relaxed mb-4">
-              Real-time signals surfaced before the client sees a single report.
-            </p>
-            <p className="text-lg text-slate-600">
-              Most reporting tools tell you what happened yesterday. Growcin shows you what is starting to go wrong today &mdash; with the context to act on it before spend compounds.
-            </p>
+            </h3>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
-              <div className="flex justify-between items-start mb-4">
-                <h3 className="font-bold text-slate-900">Campaign health</h3>
-                <span className="text-xs font-mono bg-gray-100 px-2 py-1 rounded text-gray-600">
-                  RISK RANKED
-                </span>
-              </div>
-              <p className="text-sm text-slate-500 mb-4">Campaigns that need a decision surface first.</p>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
-                  <span className="text-gray-700">Prospecting &ndash; Broad</span>
-                  <span className="font-mono text-slate-900">CPA $10</span>
-                  <span className="text-xs bg-slate-100 text-slate-800 px-2 py-0.5 rounded">Watch</span>
-                </div>
-                <div className="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
-                  <span className="text-gray-700">Retargeting &ndash; 7D</span>
-                  <span className="font-mono text-slate-900">CPA $8</span>
-                  <span className="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded">Healthy</span>
-                </div>
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-gray-700 font-semibold">Lead Form &ndash; LAL</span>
-                  <span className="font-mono text-slate-900 font-semibold">CPA $15</span>
-                  <span className="text-xs bg-slate-900 text-white px-2 py-0.5 rounded font-semibold">Review now</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
-              <div className="flex justify-between items-start mb-4">
-                <h3 className="font-bold text-slate-900">Creative fatigue alert</h3>
-                <span className="text-xs font-mono bg-purple-50 text-[#A855F7] px-2 py-1 rounded">
-                  DECAY DETECTED
-                </span>
-              </div>
-              <p className="text-sm text-slate-600 mb-4">
-                CTR down 28% over 5 days. Frequency moved from 1.9 to 4.1. Hook rate falling.
+            <div className="bg-white p-6 rounded-2xl border border-slate-200">
+              <div className="text-[#A855F7] font-mono text-xs mb-2 font-bold">01 &middot; WHAT SHIFTED</div>
+              <h4 className="font-bold text-lg mb-2 text-slate-900">Metric &amp; timeframe</h4>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                CPL moved from $14 to $21 on Broad Prospecting over 14 days while daily budget stayed nearly flat.
               </p>
-              <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
-                <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Recommended action</p>
-                <p className="text-sm text-slate-800 font-medium">Pause Ad 3. Refresh the hook. Move spend to Ad 5.</p>
-              </div>
             </div>
-
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
-              <div className="flex justify-between items-start mb-4">
-                <h3 className="font-bold text-slate-900">CPA spike &mdash; act now</h3>
-                <span className="text-xs font-mono bg-slate-900 text-white px-2 py-1 rounded">
-                  URGENT
-                </span>
-              </div>
-              <p className="text-sm text-slate-600 mb-4">
-                CPA moved from $10 to $16 overnight. $500 spent since the signal appeared.
+            <div className="bg-white p-6 rounded-2xl border border-slate-200">
+              <div className="text-[#A855F7] font-mono text-xs mb-2 font-bold">02 &middot; LIKELY DRIVER</div>
+              <h4 className="font-bold text-lg mb-2 text-slate-900">Supporting signals</h4>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Frequency rose from 1.7 to 3.9 and 3-second hook hold dropped 27%—landing-page conversion rate remained normal.
               </p>
-              <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
-                <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Cause identified</p>
-                <p className="text-sm text-slate-800 font-medium">Audience overlap with Retargeting set. Budget redistribution recommended.</p>
-              </div>
+            </div>
+            <div className="bg-white p-6 rounded-2xl border-2 border-[#A855F7] shadow-lg shadow-purple-500/10">
+              <div className="text-[#A855F7] font-mono text-xs mb-2 font-bold">03 &middot; RECOMMENDED MOVE</div>
+              <h4 className="font-bold text-lg mb-2 text-slate-900">Clear next step</h4>
+              <p className="text-slate-800 text-sm font-medium leading-relaxed">
+                Retire the fatigued hook, test a fresh opening frame, and shift daily pacing toward the lower-frequency winning set.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. LIVE ANOMALY SIMULATOR TERMINAL                                         */}
+      {/* 6. LIVE ANOMALY SIMULATOR (INTERACTIVE DEMO)                              */}
       {/* ========================================================================= */}
-      <section id="simulator" className="py-24 bg-[#FBFBFF] border-y border-slate-100">
+      <section id="simulator" className="py-20 sm:py-24 bg-white border-y border-slate-100">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="mb-4 inline-flex items-center gap-4">
-              <span className="h-px w-12 bg-[#A855F7]/40" />
-              <span className="text-xs font-extrabold uppercase tracking-[0.4em] text-[#A855F7]">
-                Autonomous Defense
-              </span>
-              <span className="h-px w-12 bg-[#A855F7]/40" />
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 mb-4 leading-[1.1]">
-              See The System <span className="font-serif-accent italic font-normal text-[#A855F7]">Intervene</span>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 border border-purple-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-purple-700 mb-4">
+              Interactive Simulation
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-3 leading-[1.1]">
+              Watch an alert{" "}
+              <span className="font-serif-accent italic font-normal text-[#A855F7]">play out</span>
             </h2>
-            <p className="text-slate-500 text-sm md:text-base leading-relaxed">
-              Experience the autonomous campaign intelligence layer detecting anomalies and protecting budget in real time.
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Preview how Growcin flags an anomaly, surfaces the likely cause, and logs an opt-in guardrail trigger. (Simulated data for demonstration.)
             </p>
           </div>
-
           <LiveSimulator />
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 7. STRATEGIC POSITIONING: COMPARISON TABLE                                 */}
+      {/* 7. COMPARISON TABLE                                                       */}
       {/* ========================================================================= */}
       <section className="relative overflow-hidden bg-[#FBFBFF] px-4 py-16 sm:px-8 md:px-12 lg:px-24 sm:py-24">
         <div className="absolute inset-0 grid-bg opacity-50" />
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-14 text-center">
-            <div className="mb-6 flex items-center justify-center gap-6">
-              <span className="h-px w-16 bg-[#A855F7]/40" />
-              <span className="text-xs font-extrabold uppercase tracking-[0.4em] text-[#A855F7]">
-                Strategic Positioning
+            <div className="mb-5 flex items-center justify-center gap-4">
+              <span className="h-px w-12 bg-[#A855F7]/40" />
+              <span className="text-xs font-extrabold uppercase tracking-[0.32em] text-[#A855F7]">
+                Side-by-Side
               </span>
-              <span className="h-px w-16 bg-[#A855F7]/40" />
+              <span className="h-px w-12 bg-[#A855F7]/40" />
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[72px] font-bold leading-[1.1] tracking-tight text-slate-900">
-              Every Team Has Ad Manager. <br />
-              <span className="font-serif-accent italic font-normal text-[#A855F7] underline decoration-[#A855F7]/10 underline-offset-[16px]">
-                Few Have Intelligence
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-slate-900">
+              Ads Manager shows the numbers.{" "}
+              <span className="font-serif-accent italic font-normal text-[#A855F7]">
+                Growcin ranks what matters.
               </span>
             </h2>
-            <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-slate-500">
-              Growcin vs Manual Campaign Manager &mdash; side by side across the dimensions that actually affect client outcomes and retention.
+            <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">
+              Compare manual campaign checks against continuous monitoring across the tasks that actually protect client retention.
             </p>
           </div>
-
           <ComparisonTable />
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 8. DECISION PACKAGE: WHEN SOMETHING BREAKS, YOU GET THE NEXT MOVE          */}
+      {/* 8. PERMISSIONS & CONTROL MODEL (READ-ONLY VS OPT-IN)                      */}
       {/* ========================================================================= */}
-      <section className="py-20 sm:py-24 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-4">
-            When Something Breaks,{" "}
-            <span className="font-serif-accent italic font-normal text-[#A855F7]">
-              You Get the Next Move.
+      <section className="py-20 sm:py-24 bg-white border-t border-slate-100">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#A855F7] block mb-3">
+              Clear Control Boundaries
             </span>
-          </h2>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-400 max-w-xl mx-auto leading-relaxed mb-12">
-            Most tools send an alert. Growcin sends a decision package.
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-6 text-left">
-            <div className="bg-white p-6 rounded-2xl border border-slate-200">
-              <div className="text-[#A855F7] font-mono text-sm mb-2 font-bold">01 &middot; ALERT</div>
-              <h3 className="font-bold text-lg mb-2 text-slate-900">What changed</h3>
-              <p className="text-slate-600 text-sm">
-                Creative fatigue detected. CTR down 28% over 5 days while spend stayed flat.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-slate-200">
-              <div className="text-[#A855F7] font-mono text-sm mb-2 font-bold">02 &middot; CAUSE</div>
-              <h3 className="font-bold text-lg mb-2 text-slate-900">Why it happened</h3>
-              <p className="text-slate-600 text-sm">
-                Frequency increased from 1.9 to 4.1 over the same period. Hook rate is falling. The audience has seen this ad too many times.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-[#A855F7] shadow-lg shadow-purple-500/10">
-              <div className="text-[#A855F7] font-mono text-sm mb-2 font-bold">03 &middot; RECOMMENDATION</div>
-              <h3 className="font-bold text-lg mb-2 text-slate-900">What to do</h3>
-              <p className="text-slate-800 text-sm font-semibold">
-                Pause Ad 3. Refresh the hook. Move budget toward Ad 5, which is performing at $7 CPA with 3x lower frequency.
-              </p>
-            </div>
-          </div>
-
-          <p className="mt-10 text-slate-500 text-sm">
-            Your media buyer reads it, makes the call, and moves on. No dashboard archaeology. One clear signal with the context to act.
-          </p>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 9. CAMPAIGN INTELLIGENCE & THE UNREPLICABLE FEATURE (WHATSAPP QUALIFICATION)*/}
-      {/* ========================================================================= */}
-      <section className="py-20 sm:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-4">
-              What the Campaign{" "}
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12]">
+              You stay in charge of{" "}
               <span className="font-serif-accent italic font-normal text-[#A855F7]">
-                Intelligence Layer Does
+                every account change
               </span>
             </h2>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-400 max-w-xl mx-auto leading-relaxed">
-              Automate the response. Focus on the strategy.
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              We separate diagnosis from automation so there is never guesswork about what Growcin can touch inside your Meta account.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            <div className="p-6 bg-gray-50 rounded-2xl">
-              <h3 className="font-bold text-slate-900 mb-2">Campaign triage</h3>
-              <p className="text-sm text-slate-600">Every active campaign ranked by deterioration and budget exposure. The ones that need a decision today are at the top.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-3xl border border-emerald-200/70 bg-emerald-50/40 p-7">
+              <div className="flex items-center justify-between mb-4">
+                <span className="material-symbols-outlined text-2xl text-emerald-600">visibility</span>
+                <span className="rounded-full bg-white border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                  Free &amp; Entry
+                </span>
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Read-Only Monitoring</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Observes metrics, scores creative health, ranks risk, and delivers diagnostic briefs. Zero permission to change budgets, copy, or targeting.
+              </p>
             </div>
-            <div className="p-6 bg-gray-50 rounded-2xl">
-              <h3 className="font-bold text-slate-900 mb-2">CPA guardrails</h3>
-              <p className="text-sm text-slate-600">Set your maximum acceptable cost per lead. When actual CPA approaches that threshold, the system flags it with context.</p>
+
+            <div className="rounded-3xl border border-purple-200/80 bg-purple-50/40 p-7">
+              <div className="flex items-center justify-between mb-4">
+                <span className="material-symbols-outlined text-2xl text-[#A855F7]">pause_circle</span>
+                <span className="rounded-full bg-white border border-purple-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-800">
+                  Starter &amp; Agency
+                </span>
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Opt-In CPA Guardrails</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Optional safety rule you switch on yourself: if an ad set breaches your chosen max CPA, Growcin pauses it and logs the exact action and timestamp.
+              </p>
             </div>
-            <div className="p-6 bg-gray-50 rounded-2xl">
-              <h3 className="font-bold text-slate-900 mb-2">Creative fatigue detection</h3>
-              <p className="text-sm text-slate-600">Tracks CTR, frequency, hook rate, and engagement decay simultaneously. You know the cause and the recommended next action.</p>
-            </div>
-            <div className="p-6 bg-gray-50 rounded-2xl">
-              <h3 className="font-bold text-slate-900 mb-2">Budget risk detection</h3>
-              <p className="text-sm text-slate-600">Spend anomalies flagged early, with the campaign context attached. An explanation of what moved, by how much, and what it means.</p>
+
+            <div className="rounded-3xl border border-slate-200 bg-slate-50/70 p-7">
+              <div className="flex items-center justify-between mb-4">
+                <span className="material-symbols-outlined text-2xl text-slate-700">admin_panel_settings</span>
+                <span className="rounded-full bg-white border border-slate-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-700">
+                  Every Plan
+                </span>
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Human Strategic Approval</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Budget reallocations, new creatives, and audience edits are delivered as recommendations. Your team reviews and executes every strategic move.
+              </p>
             </div>
           </div>
 
-          {/* Lead Qualification Feature Box */}
-          <div className="bg-purple-50/50 border border-purple-100 rounded-3xl p-5 sm:p-8 md:p-12">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+          {/* WhatsApp Lead Qualification Add-On Box */}
+          <div className="mt-12 bg-purple-50/50 border border-purple-100 rounded-3xl p-6 sm:p-10">
+            <div className="grid md:grid-cols-2 gap-10 items-center">
               <div>
-                <span className="text-[#A855F7] font-semibold text-sm uppercase tracking-wide">
-                  The Unreplicable Feature
+                <span className="inline-flex items-center gap-2 rounded-full bg-white border border-purple-200 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#A855F7] mb-3">
+                  Agency &amp; Enterprise Module
                 </span>
-                <h3 className="text-3xl font-bold text-slate-900 mt-2 mb-4">
-                  Lead Qualification
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
+                  Optional WhatsApp &amp; IG Lead Qualification
                 </h3>
-                <p className="text-slate-700 mb-6 leading-relaxed">
-                  Meta sees a lead click. It cannot see what happens in the conversation that follows. Growcin routes every new lead from your Meta campaigns directly into a WhatsApp qualification flow. Before your sales team speaks to anyone, the system has already asked the right questions, scored their intent, and separated genuine buyers from tyre-kickers.
+                <p className="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                  Clicks only tell half the story. Agencies on higher plans can also connect WhatsApp and Instagram DMs so incoming leads answer quick qualifying questions before reaching sales reps.
                 </p>
                 <ul className="space-y-2.5 text-sm text-slate-700">
                   <li className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-sm text-[#A855F7]">check_circle</span>
-                    What the lead actually needs and when
+                    Captures buyer timeline and project fit immediately
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-sm text-[#A855F7]">check_circle</span>
-                    Whether they have the budget and decision authority
+                    Filters low-intent inquiries before sales calls
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-sm text-[#A855F7]">check_circle</span>
-                    Which objections came up before they agreed to talk
+                    Tags objections directly inside your shared lead inbox
                   </li>
                 </ul>
               </div>
 
-              <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-                <div className="flex items-center gap-3 mb-4 border-b border-gray-100 pb-3">
+              <div className="bg-white p-6 rounded-2xl shadow-xs border border-purple-100">
+                <div className="flex items-center gap-3 mb-4 border-b border-slate-100 pb-3">
                   <div className="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
                     WA
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-900">AI Qualification Assistant</p>
-                    <p className="text-xs text-[#A855F7]">Online 24/7</p>
+                    <p className="text-sm font-bold text-slate-900">Lead Qualification Flow</p>
+                    <p className="text-[11px] text-purple-600 font-medium">Illustrative chat preview</p>
                   </div>
                 </div>
-                <div className="space-y-3 font-sans text-xs">
-                  <div className="p-3 bg-slate-100 rounded-2xl rounded-tl-sm text-slate-800">
-                    Hello! What is your current monthly ad spend across Meta and Google?
+                <div className="space-y-3 text-xs">
+                  <div className="p-3 bg-slate-100 rounded-2xl rounded-tl-xs text-slate-800 max-w-[90%]">
+                    Hi! Roughly how much do you spend on Meta ads each month?
                   </div>
-                  <div className="p-3 bg-purple-100 text-slate-900 rounded-2xl rounded-tr-sm ml-auto max-w-[85%] font-medium">
-                    We spend about $20,000/month, but our CPA recently doubled on prospecting.
+                  <div className="p-3 bg-purple-100 text-slate-900 rounded-2xl rounded-tr-xs ml-auto max-w-[85%] font-medium">
+                    Around $15,000/month across 4 local campaigns.
                   </div>
-                  <div className="p-3 bg-slate-100 rounded-2xl rounded-tl-sm text-slate-800">
-                    Understood. I have categorized this as <strong className="text-emerald-700">High Intent (Score 92/100)</strong> and connected our Growth Director for an audit.
+                  <div className="p-3 bg-slate-100 rounded-2xl rounded-tl-xs text-slate-800 max-w-[90%]">
+                    Got it—tagged as <strong className="text-emerald-700">Qualified Inquiry (High Fit)</strong> and routed to your account strategist.
                   </div>
                 </div>
               </div>
-            </div>
-
-            <div className="mt-10 pt-8 border-t border-purple-100">
-              <h4 className="font-bold text-slate-900 mb-4">The timeline your business experiences:</h4>
-              <div className="grid md:grid-cols-3 gap-6">
-                <div>
-                  <span className="text-[#A855F7] font-bold text-sm">Month 1</span>
-                  <p className="text-sm text-slate-600 mt-1">You see which campaigns are wasting budget and why &mdash; with the cause and recommended action.</p>
-                </div>
-                <div>
-                  <span className="text-[#A855F7] font-bold text-sm">Month 3</span>
-                  <p className="text-sm text-slate-600 mt-1">You see which conversation patterns produce your best buyers. Your sales team talks to fewer leads and closes more.</p>
-                </div>
-                <div>
-                  <span className="text-[#A855F7] font-bold text-sm">Month 6</span>
-                  <p className="text-sm text-slate-600 mt-1">You have a buyer intelligence model built entirely on your own conversations. No competitor can replicate it.</p>
-                </div>
-              </div>
-              <p className="mt-6 text-center font-semibold text-slate-900 italic">
-                &ldquo;A competitor can copy software. They cannot copy the intelligence your business has built.&rdquo;
-              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 10. PRODUCT DASHBOARD WORKSPACE SHOWCASE                                   */}
+      {/* 9. FREE AUDIT CHECKLIST & 3-STEP ONBOARDING                               */}
       {/* ========================================================================= */}
-      <section id="product" className="py-20 sm:py-24 bg-[#FAF8FD] border-y border-slate-100">
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-3">
-              Explore the Workspace
+      <section className="py-20 sm:py-24 bg-[#FAF8FD] border-y border-purple-100/60">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#A855F7] block mb-3">
+              Inside Your Free Audit
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12]">
+              What gets checked{" "}
+              <span className="font-serif-accent italic font-normal text-[#A855F7]">
+                in the first scan
+              </span>
             </h2>
-            <p className="text-slate-500 text-sm md:text-base">
-              Autonomous campaign monitor, creative studio, and attribution analytics.
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            {AUDIT_CHECKLIST.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-purple-100 bg-white p-6 shadow-xs"
+              >
+                <span className="material-symbols-outlined text-2xl text-[#A855F7] mb-3">
+                  {item.icon}
+                </span>
+                <h3 className="text-base font-bold text-slate-900 mb-1.5">{item.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* 3-Step Flow */}
+          <div className="rounded-3xl bg-white border border-purple-100 p-6 sm:p-10 shadow-xs">
+            <div className="text-center mb-10">
+              <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
+                How the free audit works
+              </h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {ONBOARDING_STEPS.map((s) => (
+                <div key={s.step} className="space-y-2.5">
+                  <span className="font-mono text-xs font-bold text-[#A855F7] bg-purple-50 border border-purple-100 px-2.5 py-1 rounded-full inline-block">
+                    STEP {s.step}
+                  </span>
+                  <h4 className="text-lg font-bold text-slate-900">{s.title}</h4>
+                  <p className="text-sm text-slate-600 leading-relaxed">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 10. EXPLORE THE WORKSPACE (ILLUSTRATIVE PREVIEW)                          */}
+      {/* ========================================================================= */}
+      <section id="product" className="py-20 sm:py-24 bg-white border-b border-slate-100">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 border border-purple-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-purple-700 mb-4">
+              Illustrative Workspace Preview
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-3">
+              Explore the interface
+            </h2>
+            <p className="text-slate-600 text-sm md:text-base">
+              Switch between campaign health, attribution views, content drafts, and active status monitoring.
             </p>
           </div>
 
@@ -710,13 +806,43 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ========================================================================= */}
+      {/* 11. THREE BENCHMARK NUMBERS                                               */}
+      {/* ========================================================================= */}
+      <section className="py-16 sm:py-20 bg-[#FAF8FD] border-b border-purple-100/60">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#A855F7] block mb-3">
+              Account Benchmarks
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              Three Meta benchmarks every buyer should watch
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {BENCHMARK_NUMBERS.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-3xl bg-white border border-purple-100 p-7 shadow-xs"
+              >
+                <p className="text-3xl sm:text-4xl font-extrabold font-mono text-[#A855F7] mb-2">
+                  {item.value}
+                </p>
+                <h3 className="text-base font-bold text-slate-900 mb-2">{item.label}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ========================================================================= */}
-      {/* 12. SOCIAL PROOF & VIDEO TESTIMONIALS                                      */}
+      {/* 12. SOCIAL PROOF & VIDEO TESTIMONIALS                                     */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden bg-[#fafafa] py-20 sm:py-24 lg:py-32">
+      <section className="relative overflow-hidden bg-[#fafafa] py-20 sm:py-24 lg:py-28">
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 md:mb-28">
+          <div className="text-center max-w-3xl mx-auto mb-14 md:mb-20">
             <div className="mb-6 inline-flex items-center gap-3 sm:gap-4">
               <span className="h-px w-8 sm:w-10 bg-[#0668E1]" />
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/70 shadow-sm">
@@ -727,20 +853,20 @@ export default function Home() {
                   />
                 </svg>
                 <span className="text-[11px] font-black uppercase tracking-[0.22em] text-[#0668E1]">
-                  Meta Partner Case Studies
+                  Client Video Feedback
                 </span>
               </div>
               <span className="h-px w-8 sm:w-10 bg-[#0668E1]" />
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold leading-[1.1] tracking-tight text-slate-900 mb-6">
-              Trusted by teams that needed<br />
-              <span className="font-serif-accent italic font-normal text-[#A855F7] underline decoration-purple-200 underline-offset-[16px]">
-                predictable growth.
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold leading-[1.1] tracking-tight text-slate-900">
+              Trusted by operators who want
+              <br />
+              <span className="font-serif-accent italic font-normal text-[#A855F7]">
+                fewer surprises in Ads Manager.
               </span>
             </h2>
           </div>
 
-          {/* Video Testimonial Cards - 2 Column Layout */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
             <TestimonialCard
               image="/partners/manish-manna-ai.jpg"
@@ -758,33 +884,9 @@ export default function Home() {
             />
           </div>
 
-          {/* 4 Proof Stat Badges */}
-          <div className="bg-white rounded-[2rem] py-6 px-4 sm:py-10 sm:px-8 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] border border-slate-100 mb-20 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#6D28D9]" />
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center md:divide-x md:divide-slate-100">
-              <div className="flex flex-col gap-2">
-                <span className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 font-mono">200+</span>
-                <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-slate-400">Campaigns managed</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                <span className="text-3xl md:text-4xl font-black tracking-tight text-[#A855F7] font-mono">$1M+</span>
-                <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-slate-400">Ad spend monitored</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                <span className="text-3xl md:text-4xl font-black tracking-tight text-[#A855F7] font-mono">99.4%</span>
-                <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-slate-400">Client retention</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                <span className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 font-mono">&lt; 36hrs</span>
-                <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-slate-400">Avg. time to first insight</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Platforms Row */}
-          <div className="border-t border-slate-100 pt-12 text-center">
+          <div className="border-t border-slate-200/70 pt-12 text-center">
             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mb-8">
-              Monitoring campaigns across every major ad platform
+              Connected across the channels your buyers actually use
             </p>
             <div className="flex flex-wrap justify-center items-center gap-8 md:gap-14">
               {PLATFORMS.map((platform) => (
@@ -806,44 +908,44 @@ export default function Home() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 11. HOMEPAGE PRICING PREVIEW                                              */}
+      {/* 13. PRICING PREVIEW                                                       */}
       {/* ========================================================================= */}
-      <section id="pricing" className="py-24 sm:py-32 bg-[#FAF8FD] border-t border-purple-100/60">
+      <section id="pricing" className="py-24 sm:py-28 bg-[#FAF8FD] border-t border-purple-100/60">
         <div className="container mx-auto max-w-5xl px-6 text-center">
           <div className="mb-5 inline-flex items-center gap-3">
             <span className="h-px w-8 bg-[#A855F7]/50" />
             <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#A855F7]">
-              Predictable Pricing
+              Straightforward Pricing
             </span>
             <span className="h-px w-8 bg-[#A855F7]/50" />
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-6">
-            Free to connect.{" "}
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-5">
+            Free read-only audit.{" "}
             <span className="font-serif-accent italic font-normal text-[#A855F7]">
-              Plans from $89 a month.
+              Plans from $89/month.
             </span>
           </h2>
 
           <p className="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600 mb-12">
-            Connecting your ad account is 100% free with read-only diagnostics. Paid plans protect your spend from CPA creep, fatigued creatives, and dead hours.
+            Start with zero-risk diagnostics. Upgrade only when you want ongoing alerts, opt-in CPA guardrails, or multi-account agency tooling.
           </p>
 
           <div className="grid gap-6 sm:grid-cols-3 text-left items-stretch">
-            {/* Entry Plan */}
-            <div className="rounded-3xl border border-purple-100 bg-white p-7 shadow-sm flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+            {/* Entry */}
+            <div className="rounded-3xl border border-purple-100 bg-white p-7 shadow-xs flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A855F7]">
-                  Entry
-                </p>
-                <p className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 font-mono">
-                  $89
-                  <span className="ml-1 text-sm font-normal text-slate-500 font-sans">
-                    /month
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A855F7]">Entry</p>
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-emerald-50 border border-emerald-100 px-2 py-0.5 text-[9px] font-bold uppercase text-emerald-700">
+                    Read-only
                   </span>
+                </div>
+                <p className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 font-mono">
+                  $89<span className="ml-1 text-sm font-normal text-slate-500 font-sans">/month</span>
                 </p>
                 <p className="text-xs text-slate-500 mt-2">
-                  For single brands needing continuous read-only audit &amp; waste alerts.
+                  For a single brand needing daily waste and fatigue monitoring.
                 </p>
                 <ul className="mt-6 space-y-3 border-t border-slate-100 pt-5 text-xs sm:text-sm text-slate-700">
                   <li className="flex items-center gap-2.5">
@@ -852,11 +954,11 @@ export default function Home() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">warning</span>
-                    <span>Waste &amp; fatigue alerts</span>
+                    <span>CPA drift &amp; fatigue alerts</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-base text-[#A855F7]">query_stats</span>
-                    <span>Dead-hour analysis</span>
+                    <span className="material-symbols-outlined text-base text-[#A855F7]">schedule</span>
+                    <span>Off-hour spend analysis</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">person</span>
@@ -876,20 +978,20 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Starter Plan */}
-            <div className="rounded-3xl border border-purple-100 bg-white p-7 shadow-sm flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+            {/* Starter */}
+            <div className="rounded-3xl border border-purple-100 bg-white p-7 shadow-xs flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A855F7]">
-                  Starter
-                </p>
-                <p className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 font-mono">
-                  $161
-                  <span className="ml-1 text-sm font-normal text-slate-500 font-sans">
-                    /month
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A855F7]">Starter</p>
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-purple-50 border border-purple-100 px-2 py-0.5 text-[9px] font-bold uppercase text-purple-700">
+                    Opt-in pause
                   </span>
+                </div>
+                <p className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 font-mono">
+                  $161<span className="ml-1 text-sm font-normal text-slate-500 font-sans">/month</span>
                 </p>
                 <p className="text-xs text-slate-500 mt-2">
-                  For small performance teams needing auto-pause CPA guardrails.
+                  For small teams managing multiple campaigns with guardrails.
                 </p>
                 <ul className="mt-6 space-y-3 border-t border-slate-100 pt-5 text-xs sm:text-sm text-slate-700">
                   <li className="flex items-center gap-2.5">
@@ -898,11 +1000,11 @@ export default function Home() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">pause_circle</span>
-                    <span className="font-semibold text-purple-900">Auto-pause on CPA guardrail</span>
+                    <span className="font-semibold text-purple-900">Opt-in CPA auto-pause</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">speed</span>
-                    <span>Creative fatigue scoring &amp; fixes</span>
+                    <span>Creative scores &amp; suggested fixes</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">group</span>
@@ -922,23 +1024,23 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Agency Plan (Featured) */}
+            {/* Agency */}
             <div className="rounded-3xl border-2 border-[#A855F7] bg-gradient-to-b from-purple-50/70 via-white to-white p-7 shadow-xl shadow-purple-500/10 flex flex-col justify-between relative transition-all duration-300 hover:-translate-y-1">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#A855F7] text-white text-[9px] font-extrabold uppercase tracking-widest shadow-md">
-                Featured
+                Most Popular
               </div>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-purple-700 mt-1">
-                  Agency
-                </p>
-                <p className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 font-mono">
-                  $549
-                  <span className="ml-1 text-sm font-normal text-slate-500 font-sans">
-                    /month
+                <div className="flex items-center justify-between gap-2 mt-1">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-purple-700">Agency</p>
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-purple-100 px-2 py-0.5 text-[9px] font-bold uppercase text-purple-800">
+                    + WhatsApp
                   </span>
+                </div>
+                <p className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 font-mono">
+                  $549<span className="ml-1 text-sm font-normal text-slate-500 font-sans">/month</span>
                 </p>
                 <p className="text-xs text-slate-500 mt-2">
-                  For scaling agencies running multi-account operations &amp; WhatsApp qualification.
+                  For agencies running multi-client accounts and lead qualification.
                 </p>
                 <ul className="mt-6 space-y-3 border-t border-purple-100 pt-5 text-xs sm:text-sm text-slate-700">
                   <li className="flex items-center gap-2.5">
@@ -947,7 +1049,7 @@ export default function Home() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">pause_circle</span>
-                    <span className="font-semibold text-purple-900">Auto-pause CPA guardrail</span>
+                    <span className="font-semibold text-purple-900">Opt-in CPA guardrails</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">chat</span>
@@ -955,7 +1057,7 @@ export default function Home() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">smart_toy</span>
-                    <span>3,000 AI qualified chats / mo</span>
+                    <span>3,000 AI chats / month</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">hub</span>
@@ -981,7 +1083,7 @@ export default function Home() {
               href="/pricing/"
               className="inline-flex items-center gap-2 text-sm font-bold text-[#A855F7] hover:text-purple-800 transition-colors"
             >
-              <span>Compare all features, enterprise plans &amp; annual discounts</span>
+              <span>Compare all features &amp; Enterprise options</span>
               <span className="material-symbols-outlined text-base">arrow_forward</span>
             </Link>
           </div>
@@ -989,11 +1091,11 @@ export default function Home() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 12. FOUNDER / OPERATOR ORIGIN NOTE                                        */}
+      {/* 14. WHO BUILT THIS                                                        */}
       {/* ========================================================================= */}
       <section className="py-20 bg-white border-t border-slate-100">
         <div className="mx-auto max-w-4xl px-6">
-          <div className="rounded-3xl border border-purple-100 bg-[#FBF9FE] p-8 sm:p-10 shadow-sm">
+          <div className="rounded-3xl border border-purple-100 bg-[#FBF9FE] p-8 sm:p-10 shadow-xs">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
               <span
                 aria-hidden="true"
@@ -1003,29 +1105,31 @@ export default function Home() {
               </span>
               <div>
                 <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.28em] text-[#A855F7]">
-                  Who built this
+                  Behind Growcin
                 </p>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-[1.15] tracking-tight text-slate-900">
-                  Built by people who{" "}
+                <h2 className="text-2xl sm:text-3xl font-bold leading-[1.15] tracking-tight text-slate-900">
+                  Built by performance marketers tired of{" "}
                   <span className="font-serif-accent italic font-normal text-[#A855F7]">
-                    run Meta ads
+                    manual firefighting
                   </span>
                 </h2>
                 <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
-                  Growcin was engineered from the frontlines of performance marketing. Having managed high-volume Meta ad budgets across D2C, B2B, and real estate campaigns, we experienced the daily friction: waking up to unexpected CPA spikes, dead hours silently draining ad spend overnight, and spending 20+ hours each week pulling manual spreadsheets instead of focusing on high-converting strategy.
+                  Managing active Meta budgets across real estate, D2C, and service brands taught us one painful pattern: problems rarely show up in a weekly summary until spend is already wasted. We built Growcin to watch the unglamorous daily signals—dead hours, rising CPL, creative fatigue, and slow lead follow-up—so teams spend their energy on strategy and offers instead of refreshing Ads Manager.
                 </p>
-                <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
-                  We built Growcin to be the deterministic intelligence layer Meta Ads Manager never provided — diagnosing CPA drift early, preventing unmonitored budget leakage, and qualifying inbound leads automatically.
-                </p>
-                <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-700">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-purple-100">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    Continuous Signal Engine
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-purple-100">
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
-                    Zero Black-Box Guesswork
-                  </span>
+                <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-700">
+                  <Link
+                    href="/about/"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-purple-100 hover:border-purple-300 transition-colors"
+                  >
+                    <span>Read our story</span>
+                    <span className="material-symbols-outlined text-sm text-[#A855F7]">arrow_forward</span>
+                  </Link>
+                  <Link
+                    href="/security/"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-purple-100 hover:border-purple-300 transition-colors"
+                  >
+                    <span>Security &amp; permissions</span>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -1034,7 +1138,7 @@ export default function Home() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 13. PRE-FAQ DIAGNOSTIC GUIDES                                             */}
+      {/* 15. DIAGNOSTIC GUIDES (NO DEAD /blog/ LINKS)                              */}
       {/* ========================================================================= */}
       <section className="py-20 lg:py-24 bg-[#FAF8FD] border-t border-slate-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1042,49 +1146,24 @@ export default function Home() {
             <div className="mb-4 inline-flex items-center gap-3">
               <span className="h-px w-8 bg-[#A855F7]/50" />
               <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#A855F7]">
-                Meta Ads Diagnosis
+                Learn the System
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] text-slate-900">
-              Learn where Meta ads leak money{" "}
+              Explore how we diagnose{" "}
               <span className="font-serif-accent italic font-normal text-[#A855F7]">
-                before the report does
+                campaign waste
               </span>
             </h2>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
-              Practical diagnostic guides for agencies and media buyers, built on real campaign telemetry and battle-tested protocols.
+              Go deeper into our monitoring methodology, sample diagnostic report, and guardrail rules.
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            {[
-              {
-                tag: "Diagnostic Guide",
-                title: "Why Meta ads lose money, and how to catch it early",
-                desc: "The four structural leaks: dead hours, creative saturation, audience overlap, and silent algorithm learning traps.",
-                href: "/blog/",
-              },
-              {
-                tag: "Troubleshooting",
-                title: "Why is my Meta ads CPA increasing?",
-                desc: "A step-by-step diagnostic checklist to isolate whether the increase is creative fatigue, landing page drop, or bidding drift.",
-                href: "/blog/",
-              },
-              {
-                tag: "Fatigue Analysis",
-                title: "Creative fatigue detection & frequency curves",
-                desc: "How to track first-time impression ratio decay and frequency curves before your blended account return collapses.",
-                href: "/blog/",
-              },
-              {
-                tag: "Budget Protection",
-                title: "CPA drift and automated guardrails explained",
-                desc: "Why relying on weekly client reporting causes budget leakage, and how automated halts protect agency profit margins.",
-                href: "/blog/",
-              },
-            ].map((guide, idx) => (
+            {DIAGNOSTIC_GUIDES.map((guide) => (
               <Link
-                key={idx}
+                key={guide.title}
                 href={guide.href}
                 className="group flex flex-col justify-between rounded-3xl border border-purple-100 bg-white p-7 sm:p-8 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 hover:shadow-md"
               >
@@ -1100,7 +1179,7 @@ export default function Home() {
                   </p>
                 </div>
                 <div className="mt-6 flex items-center gap-1.5 text-xs font-bold text-[#A855F7] group-hover:translate-x-1 transition-transform">
-                  <span>Read diagnostic guide</span>
+                  <span>{guide.cta}</span>
                   <span className="material-symbols-outlined text-sm">arrow_forward</span>
                 </div>
               </Link>
@@ -1110,41 +1189,45 @@ export default function Home() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 14. FAQ SECTION WITH SCHEMA-ALIGNED ARCHITECTURE                           */}
+      {/* 16. EXPANDED FAQS (9 QUESTIONS)                                           */}
       {/* ========================================================================= */}
-      <section id="faq" className="relative py-20 lg:py-28 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:4rem_4rem]">
+      <section
+        id="faq"
+        className="relative py-20 lg:py-28 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:4rem_4rem]"
+      >
         <div className="container mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="mb-14 sm:mb-16 lg:mb-20">
-            <div className="mb-6 inline-flex items-center gap-2">
+          <div className="mb-14 sm:mb-16">
+            <div className="mb-5 inline-flex items-center gap-2">
               <span className="h-px w-8 bg-purple-500" />
               <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-purple-600">
-                SYSTEM INTELLIGENCE
+                Common Questions
               </span>
             </div>
-            <h2 className="mb-4 sm:mb-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-slate-950">
-              Questions About<br />
+            <h2 className="mb-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-slate-950">
+              Frequently asked{" "}
               <span className="font-serif-accent italic font-normal text-[#A855F7]">
-                the System.
+                questions
               </span>
             </h2>
-            <p className="text-slate-500 text-base md:text-lg max-w-2xl leading-relaxed">
-              Clear architectural answers on how Growcin protects and optimizes your operation.
+            <p className="text-slate-600 text-base md:text-lg max-w-2xl leading-relaxed">
+              Straight answers on permissions, read-only audits, automation rules, and pricing.
             </p>
           </div>
 
-          <div className="rounded-[2.5rem] bg-white/90 backdrop-blur-xl border border-slate-100 p-5 sm:p-8 md:p-12 shadow-[0_20px_50px_-20px_rgba(168,85,247,0.06)]">
+          <div className="rounded-[2.5rem] bg-white/95 backdrop-blur-xl border border-slate-100 p-5 sm:p-8 md:p-12 shadow-[0_20px_50px_-20px_rgba(168,85,247,0.08)]">
             <div className="grid md:grid-cols-2 gap-8 md:gap-10">
               {FAQS.map((faq, i) => (
                 <div
-                  key={i}
-                  className="border-l-2 border-purple-300/80 pl-5 py-2 hover:border-[#A855F7] transition-colors"
+                  key={faq.title}
+                  className={cn(
+                    "border-l-2 border-purple-300/80 pl-5 py-1 hover:border-[#A855F7] transition-colors",
+                    i === FAQS.length - 1 && FAQS.length % 2 === 1 && "md:col-span-2"
+                  )}
                 >
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2 leading-snug">
                     {faq.title}
                   </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    {faq.content}
-                  </p>
+                  <p className="text-slate-600 text-sm leading-relaxed">{faq.content}</p>
                 </div>
               ))}
             </div>
@@ -1153,7 +1236,7 @@ export default function Home() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 14. REGIONAL PRESENCE / GUJARAT CITIES SECTION                            */}
+      {/* 17. REGIONAL PRESENCE                                                     */}
       {/* ========================================================================= */}
       <section id="cities" className="py-16 sm:py-20 bg-[#FAF8FD] border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -1165,10 +1248,10 @@ export default function Home() {
             <span className="h-px w-6 bg-purple-400" />
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-3">
-            Powering Performance Marketers Across Gujarat &amp; India
+            Supporting Performance Teams Across Gujarat &amp; India
           </h2>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-8">
-            Supporting fast-growing D2C, B2B, and real estate brands with 24/7 campaign intelligence, budget leak detection, and WhatsApp qualification.
+            Helping D2C, B2B, and real estate advertisers spot wasted Meta spend early and qualify leads faster.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-4xl mx-auto">
             {["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Gandhinagar", "Bhavnagar", "Jamnagar"].map((city) => (

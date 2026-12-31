@@ -2,78 +2,153 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
+
+interface FeatureRow {
+  label: string
+  hint?: string
+  values: (string | boolean)[]
+}
+
+interface FeatureSection {
+  title: string
+  rows: FeatureRow[]
+}
 
 const PRICING_FAQS = [
   {
-    question: "Can I cancel or switch plans at any time?",
+    question: "Which plans are read-only, and which can pause ads?",
     answer:
-      "Yes. You can upgrade, downgrade, or cancel your subscription directly from your account settings. When upgrading, billing is prorated automatically.",
+      "The free audit and Entry plan ($89/mo) are strictly read-only — Growcin analyzes performance and reports risks with zero permission to edit campaigns. Starter ($161/mo) and Agency ($549/mo) unlock optional CPA pause guardrails that only run when you enable them yourself.",
   },
   {
-    question: "What happens when I connect my Meta Ads account?",
+    question: "Is there any setup fee or credit card needed for the free audit?",
     answer:
-      "Growcin requests read-only permissions via official Meta OAuth. We immediately analyze your 30-day lookback window to surface CPA spikes, creative fatigue, and dead-hour waste.",
+      "No setup fees and no credit card required. You can connect one Meta ad account in read-only mode to receive a 30-day diagnostic report before deciding on a paid tier.",
   },
   {
-    question: "Do you require credit card details for the free audit?",
+    question: "How does annual billing work? Are there free months?",
     answer:
-      "No credit card is required. The free audit is 100% free and read-only. We never get write access to spend your budget or make changes without your consent.",
+      "Annual billing consolidates 12 full months onto one upfront invoice at the same published monthly rate — $1,068/yr (Entry), $1,932/yr (Starter), and $6,588/yr (Agency). We do not bundle free promotional months into annual plans.",
   },
   {
-    question: "How does the auto-pause CPA guardrail work?",
+    question: "Are budget recommendations applied automatically?",
     answer:
-      "On Starter and Agency plans, you can optionally enable CPA guardrails. If a campaign or ad set drifts past your defined maximum allowable CPA, Growcin halts spend to prevent budget bleeding. Every action is logged and you retain full override authority in Ads Manager.",
+      "No. Reallocation suggestions (like shifting spend out of weak overnight hours into peak evening slots) are always delivered as recommendations for your team to review and execute inside Meta Ads Manager.",
   },
   {
-    question: "Is there a limit on the number of leads qualified?",
+    question: "How do opt-in CPA guardrails work?",
     answer:
-      "Agency plans include 3,000 AI qualified chats per month with dedicated WhatsApp numbers per account. Enterprise plans include volume custom allocations.",
+      "On Starter and Agency plans, you set a maximum acceptable cost per lead per ad set. If performance breaches that threshold, Growcin pauses the affected set and writes a full timestamped log. You retain complete override authority in Ads Manager.",
+  },
+  {
+    question: "Can I upgrade, downgrade, or cancel at any time?",
+    answer:
+      "Yes. You can switch tiers or cancel prior to your next billing renewal. Upgrading mid-cycle adjusts billing on a prorated basis.",
+  },
+  {
+    question: "Are WhatsApp or Instagram message fees included in Agency?",
+    answer:
+      "Agency ($549/mo) includes 1 WhatsApp number per connected ad account and up to 3,000 AI-qualified conversations per month. Official Meta Business Messaging conversation fees billed by Meta are separate.",
+  },
+  {
+    question: "What happens if we need more accounts or chat volume?",
+    answer:
+      "We notify your team before you hit a plan cap — monitoring never stops unexpectedly. You can move up to Agency or request a custom Enterprise allocation for unlimited accounts and high-volume chats.",
+  },
+  {
+    question: "Do published prices include taxes or GST?",
+    answer:
+      "All displayed prices are in USD and exclude applicable local taxes or GST, which are calculated on your invoice based on billing country.",
   },
 ]
 
-const FEATURE_SECTIONS = [
+const FEATURE_SECTIONS: FeatureSection[] = [
   {
-    title: "Ad Account Monitoring",
+    title: "Ad Account Monitoring & Protection",
     rows: [
-      { label: "Ad accounts connected", values: ["1 account", "3 accounts", "15 accounts", "Unlimited"] },
-      { label: "Account access level", values: ["Read-only audit", "Opt-in auto-pause", "Opt-in auto-pause", "Custom permissions"] },
-      { label: "Waste & creative fatigue alerts", hint: "CPA drift & fatigue detection", values: [true, true, true, true] },
-      { label: "CPA guardrail auto-pause", hint: "Halt bleeding ad sets automatically", values: [false, true, true, true] },
-      { label: "Audience cannibalization alerts", hint: "Internal campaign overlap check", values: [false, true, true, true] },
-      { label: "Creative scores & suggested fixes", values: [false, true, true, true] },
-      { label: "Autonomous budget recommendations", hint: "Budget allocation intelligence", values: [false, false, true, true] },
+      { label: "Meta ad accounts connected", values: ["1 account", "3 accounts", "15 accounts", "Unlimited"] },
+      {
+        label: "Account permission scope",
+        values: ["Read-only only", "Opt-in CPA pause", "Opt-in CPA pause", "Custom scopes"],
+      },
+      {
+        label: "CPA drift & creative fatigue alerts",
+        hint: "Rolling window monitoring & decay tracking",
+        values: [true, true, true, true],
+      },
+      {
+        label: "Off-hour spend leakage checks",
+        hint: "Identifies low-intent windows draining spend",
+        values: [true, true, true, true],
+      },
+      {
+        label: "Opt-in CPA guardrail auto-pause",
+        hint: "Logged pause when ad set exceeds max CPA",
+        values: [false, true, true, true],
+      },
+      {
+        label: "Audience overlap detection",
+        hint: "Flags internal ad sets bidding against each other",
+        values: [false, true, true, true],
+      },
+      {
+        label: "Creative scoring & refresh briefs",
+        values: [false, true, true, true],
+      },
+      {
+        label: "Budget shift recommendations",
+        hint: "Human-reviewed reallocation suggestions",
+        values: [false, false, true, true],
+      },
     ],
   },
   {
-    title: "Lead Qualification & Messaging",
+    title: "Messaging & Lead Qualification",
     rows: [
-      { label: "Dedicated WhatsApp numbers", values: ["None", "None", "1 per ad account", "Multiple / Custom"] },
-      { label: "AI lead qualification chats", hint: "Automated qualification on WhatsApp & IG", values: ["None", "None", "3,000 chats / mo", "Volume custom"] },
-      { label: "Shared lead inbox & CRM sync", values: [false, false, true, true] },
+      { label: "Dedicated WhatsApp numbers", values: ["—", "—", "1 per ad account", "Multiple / Custom"] },
+      {
+        label: "AI lead qualification chats",
+        hint: "Automated pre-screening on WhatsApp & IG",
+        values: ["—", "—", "3,000 / month", "Custom volume"],
+      },
+      { label: "Broadcasts & approved templates", values: [false, false, true, true] },
+      { label: "Shared team lead inbox", values: [false, false, true, true] },
+      { label: "Meta & Instagram lead-form inbox", values: [false, false, true, true] },
+      { label: "AI follow-up on IG lead forms", values: [false, false, true, true] },
     ],
   },
   {
-    title: "Team & Support",
+    title: "Integrations, Reporting & Team",
     rows: [
-      { label: "Team seats included", values: ["1 seat", "2 seats", "10 seats", "Custom / SSO"] },
+      { label: "Team seats included", values: ["1 seat", "2 seats", "10 seats", "Unlimited / Custom"] },
+      { label: "Weekly email summary report", values: [true, true, true, true] },
       { label: "Google Sheets & CSV export", values: [false, true, true, true] },
-      { label: "API access & webhook triggers", values: [false, false, true, true] },
-      { label: "Dedicated growth manager", values: [false, false, "Priority Support", "Dedicated SLA"] },
+      { label: "Automated workflows", values: ["—", "—", "10 workflows", "Unlimited"] },
+      { label: "White-label client reports", values: [false, false, true, true] },
+      { label: "CRM sync (HubSpot, Zoho, Salesforce)", values: [false, false, true, true] },
+      { label: "API access & webhooks", values: [false, false, true, true] },
+      { label: "Single sign-on (SSO / SAML)", values: [false, false, false, true] },
+      { label: "Support channel", values: ["Email", "Email & chat", "Priority + onboarding", "Dedicated manager"] },
     ],
   },
 ]
+
+const PLAN_PRICES = {
+  entry: { monthly: "$89", annual: "$1,068" },
+  starter: { monthly: "$161", annual: "$1,932" },
+  agency: { monthly: "$549", annual: "$6,588" },
+}
 
 export default function PricingPage() {
-  const [isAnnual, setIsAnnual] = React.useState(true)
+  const [isAnnual, setIsAnnual] = React.useState(false)
 
   return (
     <div className="flex flex-col w-full overflow-hidden">
       {/* ========================================================================= */}
       {/* 1. HERO SECTION                                                           */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden pt-36 pb-16 lg:pt-48 lg:pb-20 bg-[linear-gradient(180deg,#FBF9FF_0%,#FFFFFF_40%,#FBF9FE_100%)]">
+      <section className="relative overflow-hidden pt-36 pb-12 lg:pt-48 lg:pb-14 bg-[linear-gradient(180deg,#FBF9FF_0%,#FFFFFF_70%,#FFFFFF_100%)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-40 left-1/2 h-[700px] w-[1100px] -translate-x-1/2"
@@ -87,31 +162,44 @@ export default function PricingPage() {
           <div className="inline-flex items-center gap-2 rounded-full border border-purple-100 bg-white/80 px-3.5 py-1.5 shadow-sm backdrop-blur-sm mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-[#A855F7]" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-purple-900">
-              Clear &amp; Predictable
+              Transparent Pricing
             </span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.08] mb-6">
-            Simple Pricing.{" "}
-            <span className="italic font-normal text-[#A855F7]">
-              The Certainty
-            </span>{" "}
-            of Scale.
+            Meta ads monitoring from{" "}
+            <span className="font-serif-accent italic font-normal text-[#A855F7]">
+              $89 a month
+            </span>
           </h1>
 
-          <p className="mx-auto max-w-2xl text-lg sm:text-xl text-slate-600 leading-relaxed mb-10">
-            Connecting an ad account is free. Paid plans protect your spend from CPA creep, tired creatives, and dead-hour waste.
+          <p className="mx-auto max-w-2xl text-lg sm:text-xl text-slate-600 leading-relaxed mb-8">
+            Start with a free read-only audit of your Meta account. Upgrade only when you want continuous monitoring, opt-in guardrails, or multi-client agency tools.
           </p>
 
-          {/* Toggle Switches */}
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            {/* Annual / Monthly Toggle */}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500 mb-9">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-sm text-emerald-500">check_circle</span>
+              No setup fee
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-sm text-emerald-500">check_circle</span>
+              No card for free audit
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-sm text-emerald-500">check_circle</span>
+              Prices in USD (excl. taxes / GST)
+            </span>
+          </div>
+
+          {/* Billing Cycle Toggle (No Free Months) */}
+          <div className="flex flex-col items-center gap-2">
             <div className="inline-flex items-center p-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setIsAnnual(false)}
                 className={cn(
-                  "px-4 py-1.5 rounded-full transition-all cursor-pointer",
+                  "px-5 py-1.5 rounded-full transition-all cursor-pointer",
                   !isAnnual ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"
                 )}
               >
@@ -121,54 +209,48 @@ export default function PricingPage() {
                 type="button"
                 onClick={() => setIsAnnual(true)}
                 className={cn(
-                  "px-4 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5",
+                  "px-5 py-1.5 rounded-full transition-all cursor-pointer",
                   isAnnual ? "bg-purple-600 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"
                 )}
               >
-                <span>Yearly</span>
-                <span className={cn(
-                  "text-[9px] px-1.5 py-0.5 rounded-full uppercase font-bold",
-                  isAnnual ? "bg-white/25 text-white" : "bg-purple-100 text-purple-700"
-                )}>
-                  2 Months Free
-                </span>
+                Annual Invoice (12 mo)
               </button>
             </div>
+            <p className="text-[11px] text-slate-400">
+              {isAnnual
+                ? "Single upfront invoice for 12 full months at the same monthly rate."
+                : "Flexible month-to-month billing. Cancel before your next renewal."}
+            </p>
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. PRICING TIERS (4-COLUMNS WITH +30% HIKE)                               */}
+      {/* 2. PRICING TIERS                                                          */}
       {/* ========================================================================= */}
-      <section className="pb-24 bg-white">
+      <section className="pt-8 pb-24 bg-white">
         <div className="container mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-
             {/* 1. Entry */}
             <div className="rounded-3xl p-7 bg-[#FAF8FD] border border-purple-100 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10">
               <div>
-                <div className="flex justify-between items-center mb-3">
+                <div className="flex justify-between items-center gap-2 mb-3">
                   <h3 className="text-xl font-bold text-slate-900">Entry</h3>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 bg-white px-2.5 py-1 rounded-full border border-purple-100">
-                    For One Brand
+                  <span className="shrink-0 whitespace-nowrap text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
+                    Read-only
                   </span>
                 </div>
 
                 <div className="mb-6">
                   <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">
-                    $89
-                    <span className="text-xs font-normal text-slate-500 font-sans ml-1">
-                      /mo
-                    </span>
+                    {PLAN_PRICES.entry.monthly}
+                    <span className="text-xs font-normal text-slate-500 font-sans ml-1">/mo</span>
                   </div>
-                  {isAnnual && (
-                    <p className="text-xs text-purple-700 font-medium mt-1">
-                      Billed $1,068 / year
-                    </p>
-                  )}
+                  <p className="text-xs text-purple-700 font-medium mt-1">
+                    {isAnnual ? `Billed ${PLAN_PRICES.entry.annual} annually (12 mo)` : "Billed monthly"}
+                  </p>
                   <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                    Essential read-only audit and ad waste detection for a single brand.
+                    Continuous read-only monitoring and waste detection for one brand.
                   </p>
                 </div>
 
@@ -179,58 +261,60 @@ export default function PricingPage() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">warning</span>
-                    <span>Waste &amp; fatigue alerts</span>
+                    <span>CPA drift &amp; fatigue alerts</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-base text-[#A855F7]">query_stats</span>
-                    <span>Dead-hour spend analytics</span>
+                    <span className="material-symbols-outlined text-base text-[#A855F7]">schedule</span>
+                    <span>Off-hour spend analytics</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">lock</span>
-                    <span>100% Read-only diagnostics</span>
+                    <span>Strictly read-only access</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">person</span>
                     <span>1 Team seat</span>
+                  </li>
+                  <li className="flex items-center gap-2.5 text-slate-400">
+                    <span className="material-symbols-outlined text-base">remove</span>
+                    <span>No WhatsApp or auto-pause</span>
                   </li>
                 </ul>
               </div>
 
               <div>
                 <a
-                  href="https://forms.gle/36tzEAi9VzfcBD9EA" target="_blank" rel="noopener noreferrer"
+                  href="https://forms.gle/36tzEAi9VzfcBD9EA"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full block text-center py-3 rounded-full border border-purple-200 text-purple-900 font-bold text-xs uppercase tracking-widest hover:bg-purple-50 transition-colors"
                 >
                   Choose Entry
                 </a>
-                <p className="text-[10px] text-center text-slate-400 mt-2">Prices exclusive of taxes</p>
+                <p className="text-[10px] text-center text-slate-400 mt-2">Excludes applicable taxes</p>
               </div>
             </div>
 
             {/* 2. Starter */}
             <div className="rounded-3xl p-7 bg-[#FAF8FD] border border-purple-100 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10">
               <div>
-                <div className="flex justify-between items-center mb-3">
+                <div className="flex justify-between items-center gap-2 mb-3">
                   <h3 className="text-xl font-bold text-slate-900">Starter</h3>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 bg-white px-2.5 py-1 rounded-full border border-purple-100">
-                    For Small Teams
+                  <span className="shrink-0 whitespace-nowrap text-[9px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-full border border-purple-200">
+                    Opt-in pause
                   </span>
                 </div>
 
                 <div className="mb-6">
                   <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">
-                    $161
-                    <span className="text-xs font-normal text-slate-500 font-sans ml-1">
-                      /mo
-                    </span>
+                    {PLAN_PRICES.starter.monthly}
+                    <span className="text-xs font-normal text-slate-500 font-sans ml-1">/mo</span>
                   </div>
-                  {isAnnual && (
-                    <p className="text-xs text-purple-700 font-medium mt-1">
-                      Billed $1,932 / year
-                    </p>
-                  )}
+                  <p className="text-xs text-purple-700 font-medium mt-1">
+                    {isAnnual ? `Billed ${PLAN_PRICES.starter.annual} annually (12 mo)` : "Billed monthly"}
+                  </p>
                   <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                    Adds opt-in auto-pause CPA guardrails and creative fatigue scoring.
+                    Adds opt-in CPA pause guardrails, creative scoring, and overlap alerts.
                   </p>
                 </div>
 
@@ -241,19 +325,19 @@ export default function PricingPage() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">pause_circle</span>
-                    <span className="font-semibold text-purple-900">Auto-pause on CPA guardrail</span>
+                    <span className="font-semibold text-purple-900">Opt-in CPA auto-pause</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">speed</span>
-                    <span>Creative fatigue scoring &amp; fixes</span>
+                    <span>Creative scores &amp; refresh briefs</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-base text-[#A855F7]">group_work</span>
-                    <span>Cannibalization overlap check</span>
+                    <span className="material-symbols-outlined text-base text-[#A855F7]">join_inner</span>
+                    <span>Audience overlap detection</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">table_view</span>
-                    <span>Google Sheets data export</span>
+                    <span>Google Sheets &amp; CSV export</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">group</span>
@@ -264,43 +348,41 @@ export default function PricingPage() {
 
               <div>
                 <a
-                  href="https://forms.gle/36tzEAi9VzfcBD9EA" target="_blank" rel="noopener noreferrer"
+                  href="https://forms.gle/36tzEAi9VzfcBD9EA"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full block text-center py-3 rounded-full border border-purple-200 text-purple-900 font-bold text-xs uppercase tracking-widest hover:bg-purple-50 transition-colors"
                 >
                   Choose Starter
                 </a>
-                <p className="text-[10px] text-center text-slate-400 mt-2">Prices exclusive of taxes</p>
+                <p className="text-[10px] text-center text-slate-400 mt-2">Excludes applicable taxes</p>
               </div>
             </div>
 
             {/* 3. Agency (Featured) */}
             <div className="rounded-3xl p-7 bg-gradient-to-b from-purple-50/90 via-white to-purple-50/50 border-2 border-[#A855F7] flex flex-col justify-between shadow-xl shadow-purple-500/15 relative transition-all duration-300 hover:-translate-y-1">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#A855F7] text-white text-[9px] font-extrabold uppercase tracking-widest shadow-md">
-                For Agencies
+                Most Popular
               </div>
 
               <div>
-                <div className="flex justify-between items-center mb-3 mt-1">
+                <div className="flex justify-between items-center gap-2 mb-3 mt-1">
                   <h3 className="text-xl font-bold text-slate-900">Agency</h3>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full font-bold">
-                    Multi-Client
+                  <span className="shrink-0 whitespace-nowrap text-[9px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2.5 py-1 rounded-full">
+                    + WhatsApp
                   </span>
                 </div>
 
                 <div className="mb-6">
                   <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">
-                    $549
-                    <span className="text-xs font-normal text-slate-500 font-sans ml-1">
-                      /mo
-                    </span>
+                    {PLAN_PRICES.agency.monthly}
+                    <span className="text-xs font-normal text-slate-500 font-sans ml-1">/mo</span>
                   </div>
-                  {isAnnual && (
-                    <p className="text-xs text-purple-700 font-bold mt-1">
-                      Billed $6,588 / year
-                    </p>
-                  )}
+                  <p className="text-xs text-purple-700 font-bold mt-1">
+                    {isAnnual ? `Billed ${PLAN_PRICES.agency.annual} annually (12 mo)` : "Billed monthly"}
+                  </p>
                   <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                    Autonomous budget moves, WhatsApp qualification, and agency reporting.
+                    Multi-client monitoring, white-label reports, and WhatsApp lead qualification.
                   </p>
                 </div>
 
@@ -311,11 +393,11 @@ export default function PricingPage() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">pause_circle</span>
-                    <span className="font-semibold text-purple-900">Auto-pause CPA guardrail</span>
+                    <span className="font-semibold text-purple-900">Opt-in CPA guardrails</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-base text-[#A855F7]">auto_awesome</span>
-                    <span className="font-semibold text-purple-900">Budget move suggestions</span>
+                    <span className="material-symbols-outlined text-base text-[#A855F7]">lightbulb</span>
+                    <span>Budget shift recommendations</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">chat</span>
@@ -323,45 +405,43 @@ export default function PricingPage() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">smart_toy</span>
-                    <span>3,000 AI qualified chats / mo</span>
+                    <span>3,000 AI chats / month</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">hub</span>
-                    <span>10 Team seats, CRM sync &amp; API</span>
+                    <span>10 seats, CRM sync, API &amp; white-label</span>
                   </li>
                 </ul>
               </div>
 
               <div>
                 <a
-                  href="https://forms.gle/36tzEAi9VzfcBD9EA" target="_blank" rel="noopener noreferrer"
+                  href="https://forms.gle/36tzEAi9VzfcBD9EA"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full block text-center py-3 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-xs uppercase tracking-widest shadow-md shadow-purple-500/30 transition-all hover:scale-[1.02]"
                 >
                   Choose Agency
                 </a>
-                <p className="text-[10px] text-center text-slate-400 mt-2">Prices exclusive of taxes</p>
+                <p className="text-[10px] text-center text-slate-400 mt-2">Excludes applicable taxes</p>
               </div>
             </div>
 
             {/* 4. Enterprise */}
             <div className="rounded-3xl p-7 bg-[#FAF8FD] border border-purple-100 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10">
               <div>
-                <div className="flex justify-between items-center mb-3">
+                <div className="flex justify-between items-center gap-2 mb-3">
                   <h3 className="text-xl font-bold text-slate-900">Enterprise</h3>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 bg-white px-2.5 py-1 rounded-full border border-purple-100">
-                    Large Teams
+                  <span className="shrink-0 whitespace-nowrap text-[9px] font-bold uppercase tracking-wider text-slate-600 bg-white px-2.5 py-1 rounded-full border border-purple-100">
+                    Custom
                   </span>
                 </div>
 
                 <div className="mb-6">
-                  <div className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-                    Custom
-                  </div>
-                  <p className="text-xs text-purple-700 font-medium mt-1">
-                    Volume pricing &amp; custom SLAs
-                  </p>
+                  <div className="text-3xl sm:text-4xl font-extrabold text-slate-900">Custom</div>
+                  <p className="text-xs text-purple-700 font-medium mt-1">Tailored volume &amp; SLAs</p>
                   <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                    Custom scale for multi-brand conglomerates and performance holding groups.
+                    Dedicated infrastructure for holding groups and high-spend portfolios.
                   </p>
                 </div>
 
@@ -376,61 +456,56 @@ export default function PricingPage() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">forum</span>
-                    <span>Custom volume AI lead chats</span>
+                    <span>Custom AI conversation volume</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">admin_panel_settings</span>
-                    <span>SSO, SAML &amp; audit logging</span>
+                    <span>SSO, SAML &amp; audit logs</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-base text-[#A855F7]">support_agent</span>
-                    <span>Dedicated growth manager</span>
+                    <span>Dedicated account manager</span>
                   </li>
                 </ul>
               </div>
 
               <div>
                 <a
-                  href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ13LgvF5NejuXGRDqvS4VUR584JG2eqrImNEgVHMAWh9kqyTawLvPA3wSwpXWaOq7zhgGCHWkeq"
+                  href="https://wa.me/918866314513?text=Hi%20Growcin%2C%20I%20would%20like%20to%20discuss%20an%20Enterprise%20plan."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full block text-center py-3 rounded-full border border-purple-200 text-purple-900 font-bold text-xs uppercase tracking-widest hover:bg-purple-50 transition-colors"
                 >
                   Talk To Us
                 </a>
-                <p className="text-[10px] text-center text-slate-500 mt-2">Tailored agreement</p>
+                <p className="text-[10px] text-center text-slate-500 mt-2">Custom agreement</p>
               </div>
             </div>
-
           </div>
 
-          {/* ========================================================================= */}
-          {/* FREE READ-ONLY AUDIT CARD                                                 */}
-          {/* ========================================================================= */}
+          {/* FREE READ-ONLY AUDIT BANNER */}
           <div className="mt-16 rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-purple-900 via-indigo-950 to-slate-900 text-white shadow-2xl relative overflow-hidden">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-center">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-mono text-purple-300 uppercase tracking-widest mb-4">
-                  No card needed
+                  Zero risk to test
                 </div>
                 <h3 className="text-3xl sm:text-4xl font-bold mb-3">
-                  See real ROI before you spend a single dollar
+                  Start with a free read-only audit first
                 </h3>
                 <p className="text-purple-200 text-base max-w-2xl leading-relaxed mb-6">
-                  <span className="text-2xl font-bold text-white font-mono mr-2">
-                    $0
-                  </span>
-                  free forever. Connect your live Meta ad account in read-only mode. Receive creative fatigue scores, dead-hour analysis, and your revenue audit report in 24 hours.
+                  <span className="text-2xl font-bold text-white font-mono mr-2">$0</span>
+                  with no credit card required. Link one live Meta ad account in read-only mode to see creative fatigue, off-hour waste, and CPA drift findings within 24 hours.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-300">
                   <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-emerald-400 text-base">check_circle</span>
-                    <span>1 Meta Account Read-Only</span>
+                    <span>1 Meta Account (Read-Only)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-emerald-400 text-base">check_circle</span>
-                    <span>Full Diagnostic Report</span>
+                    <span>Ranked 30-Day Report</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-emerald-400 text-base">check_circle</span>
@@ -439,16 +514,21 @@ export default function PricingPage() {
                 </div>
               </div>
 
-              <div>
+              <div className="flex flex-col gap-2.5">
                 <a
                   href="https://forms.gle/36tzEAi9VzfcBD9EA"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-8 py-4 rounded-full bg-white text-slate-950 font-bold text-sm hover:bg-purple-50 transition-colors shadow-lg shadow-black/30 whitespace-nowrap block text-center"
                 >
-                  Start free audit →
+                  Start Free Audit &rarr;
                 </a>
-                <p className="text-[11px] text-center text-purple-300 mt-2">Takes 4 minutes to connect</p>
+                <Link
+                  href="/#sample-audit"
+                  className="text-center text-xs font-semibold text-purple-200 hover:text-white underline-offset-4 hover:underline"
+                >
+                  View sample audit first
+                </Link>
               </div>
             </div>
           </div>
@@ -456,43 +536,55 @@ export default function PricingPage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. DETAILED FEATURE MATRIX COMPARISON                                      */}
+      {/* 3. FEATURE MATRIX COMPARISON                                              */}
       {/* ========================================================================= */}
       <section className="py-20 bg-[#FAF8FD] border-t border-purple-100/60">
         <div className="container mx-auto max-w-6xl px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#A855F7] block mb-2">
-              Feature Comparison
+              Plan Breakdown
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-              Compare All Plan Capabilities
+              Every capability side by side
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">
-              Every plan includes read-only audit diagnostics. Upgraded tiers add automated protection and lead qualification.
+              Clear separation between read-only diagnostics, opt-in pause rules, and optional messaging automation.
             </p>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse bg-white rounded-2xl shadow-sm border border-purple-100/80 overflow-hidden">
+            <table className="w-full min-w-[680px] text-left border-collapse bg-white rounded-2xl shadow-sm border border-purple-100/80 overflow-hidden">
               <thead>
                 <tr className="border-b border-purple-100/80 bg-purple-50/50">
-                  <th className="py-4 px-6 text-sm font-bold text-slate-900 w-2/5">Capability</th>
-                  <th className="py-4 px-4 text-xs font-bold text-slate-700 text-center">Entry</th>
-                  <th className="py-4 px-4 text-xs font-bold text-slate-700 text-center">Starter</th>
-                  <th className="py-4 px-4 text-xs font-bold text-purple-900 bg-purple-100/60 text-center">Agency</th>
-                  <th className="py-4 px-4 text-xs font-bold text-slate-700 text-center">Enterprise</th>
+                  <th className="py-4 px-6 text-sm font-bold text-slate-900 w-2/5">Feature</th>
+                  <th className="py-4 px-4 text-xs font-bold text-slate-700 text-center">
+                    Entry
+                    <span className="block font-mono font-normal text-slate-500 mt-0.5">$89/mo</span>
+                  </th>
+                  <th className="py-4 px-4 text-xs font-bold text-slate-700 text-center">
+                    Starter
+                    <span className="block font-mono font-normal text-slate-500 mt-0.5">$161/mo</span>
+                  </th>
+                  <th className="py-4 px-4 text-xs font-bold text-purple-900 bg-purple-100/60 text-center">
+                    Agency
+                    <span className="block font-mono font-normal text-purple-700 mt-0.5">$549/mo</span>
+                  </th>
+                  <th className="py-4 px-4 text-xs font-bold text-slate-700 text-center">
+                    Enterprise
+                    <span className="block font-normal text-slate-500 mt-0.5">Custom</span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
-                {FEATURE_SECTIONS.map((section, sIdx) => (
-                  <React.Fragment key={sIdx}>
+                {FEATURE_SECTIONS.map((section) => (
+                  <React.Fragment key={section.title}>
                     <tr className="bg-slate-50/70">
                       <td colSpan={5} className="py-3 px-6 text-xs font-bold uppercase tracking-wider text-purple-900">
                         {section.title}
                       </td>
                     </tr>
-                    {section.rows.map((row, rIdx) => (
-                      <tr key={rIdx} className="hover:bg-purple-50/30 transition-colors">
+                    {section.rows.map((row) => (
+                      <tr key={row.label} className="hover:bg-purple-50/30 transition-colors">
                         <td className="py-3.5 px-6 font-medium text-slate-900">
                           {row.label}
                           {row.hint && (
@@ -533,68 +625,73 @@ export default function PricingPage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. THE COST OF STAYING MANUAL                                             */}
+      {/* 4. WHY MONITORING PAYS FOR ITSELF                                         */}
       {/* ========================================================================= */}
       <section className="py-20 bg-white border-t border-slate-100">
         <div className="container mx-auto max-w-5xl px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#A855F7] block mb-2">
-              Value Equation
+              Cost Context
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-              The Cost of Staying Manual
+              What unmonitored ad drift really costs
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">
-              Subscription costs are visible. The cost of friction and unmonitored bid drifts are true architectural defects.
+              Even one week of overlooked CPA creep or overnight dead spend typically exceeds an entire month of monitoring software.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            <div className="p-6 rounded-2xl bg-[#FAF8FD] border border-purple-100/60 shadow-sm">
-              <span className="text-3xl font-extrabold text-rose-500 font-mono">-15%</span>
-              <h3 className="font-bold text-slate-900 mt-2 mb-1">Bid Drift Leakage</h3>
-              <p className="text-xs text-slate-500">Unmonitored ad sets drift beyond target CPA without immediate threshold halts.</p>
+            <div className="p-6 rounded-2xl bg-[#FAF8FD] border border-purple-100/60 shadow-xs">
+              <span className="text-3xl font-extrabold text-rose-500 font-mono">Silent</span>
+              <h3 className="font-bold text-slate-900 mt-2 mb-1">Gradual Cost Creep</h3>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Small daily CPL increases compound quietly between weekly reporting cycles.
+              </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#FAF8FD] border border-purple-100/60 shadow-sm">
-              <span className="text-3xl font-extrabold text-rose-500 font-mono">20+ hrs</span>
-              <h3 className="font-bold text-slate-900 mt-2 mb-1">Weekly Human Slog</h3>
-              <p className="text-xs text-slate-500">Time spent pulling numbers and writing manual reports instead of creative strategy.</p>
+            <div className="p-6 rounded-2xl bg-[#FAF8FD] border border-purple-100/60 shadow-xs">
+              <span className="text-3xl font-extrabold text-rose-500 font-mono">Manual</span>
+              <h3 className="font-bold text-slate-900 mt-2 mb-1">Spreadsheet Slog</h3>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Hours spent exporting tabs across client accounts instead of testing new offers.
+              </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#FAF8FD] border border-purple-100/60 shadow-sm">
-              <span className="text-3xl font-extrabold text-emerald-600 font-mono">3.4x</span>
-              <h3 className="font-bold text-slate-900 mt-2 mb-1">Average ROI Protected</h3>
-              <p className="text-xs text-slate-500">Capital recovered by pausing dead hours and auto-qualifying incoming leads.</p>
+            <div className="p-6 rounded-2xl bg-[#FAF8FD] border border-purple-100/60 shadow-xs">
+              <span className="text-3xl font-extrabold text-emerald-600 font-mono">Ranked</span>
+              <h3 className="font-bold text-slate-900 mt-2 mb-1">Faster Intervention</h3>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Surface the highest-risk ad set first with supporting signals attached.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 5. COMMON QUESTIONS                                                       */}
+      {/* 5. PRICING FAQS (9 QUESTIONS)                                             */}
       {/* ========================================================================= */}
       <section className="py-20 bg-[#FAF8FD] border-t border-slate-100">
-        <div className="container mx-auto max-w-4xl px-6">
-          <div className="text-center mb-16">
+        <div className="container mx-auto max-w-5xl px-6">
+          <div className="text-center mb-14">
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#A855F7] block mb-2">
               Common Questions
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">
-              Pricing FAQs
+              Pricing &amp; billing FAQs
             </h2>
           </div>
 
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {PRICING_FAQS.map((faq, idx) => (
               <div
-                key={idx}
-                className="p-6 rounded-2xl bg-white border border-purple-100/70"
+                key={faq.question}
+                className={cn(
+                  "p-6 rounded-2xl bg-white border border-purple-100/70",
+                  idx === PRICING_FAQS.length - 1 && PRICING_FAQS.length % 2 === 1 && "md:col-span-2"
+                )}
               >
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">
-                  {faq.question}
-                </h3>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {faq.answer}
-                </p>
+                <h3 className="text-base font-bold text-slate-900 mb-2">{faq.question}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
               </div>
             ))}
           </div>

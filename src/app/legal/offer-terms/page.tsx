@@ -32,9 +32,9 @@ export default function OfferTermsPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-slate-900 mb-2">2. Annual Subscription Discount</h2>
+            <h2 className="text-xl font-bold text-slate-900 mb-2">2. Annual Subscription Billing</h2>
             <p>
-              Annual plan pricing includes a 25% discount compared to standard monthly billing. Annual fees are collected as a single upfront annual payment and renew automatically unless canceled prior to the renewal date.
+              Annual plans are billed as a single upfront payment covering 12 full monthly cycles at the standard published monthly rate for your selected tier, with no included free months unless explicitly provided under a separate written promotional code. Subscriptions renew automatically unless canceled prior to the renewal date.
             </p>
           </div>
 

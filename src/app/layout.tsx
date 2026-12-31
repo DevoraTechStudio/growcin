@@ -81,8 +81,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@growcin",
-    creator: "@growcin",
     title: "Growcin | AI-Powered Growth & Campaign Intelligence Platform",
     description:
       "Growcin monitors your ad campaigns 24/7, detects budget leaks and CPA spikes early, and qualifies inbound leads automatically on WhatsApp and Instagram.",

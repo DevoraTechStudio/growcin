@@ -1,197 +1,205 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
 import { cn } from "@/lib/utils"
+
+const DAYPART_ROWS = [
+  { label: "Overnight", range: "12 AM–6 AM", share: 11.2, roas: "1.28x", delta: "−0.66 vs avg", strong: false },
+  { label: "Morning", range: "6 AM–12 PM", share: 24.8, roas: "1.79x", delta: "−0.15 vs avg", strong: false },
+  { label: "Midday", range: "12 PM–6 PM", share: 39.6, roas: "1.88x", delta: "−0.06 vs avg", strong: false },
+  { label: "Prime Evening", range: "6 PM–12 AM", share: 24.4, roas: "2.46x", delta: "+0.52 vs avg", strong: true },
+]
+
+const HOURLY_PROFILE = [
+  38, 62, 56, 69, 51, 26,
+  22, 30, 36, 44, 48, 42,
+  54, 58, 52, 47, 49, 61,
+  74, 88, 95, 84, 68, 42,
+]
+
+const CONFIDENCE_ROWS = [
+  { window: "Overnight (12 AM–6 AM)", detail: "4 recorded leads · $1,279 spend", badge: "Thin sample (n=4)", tone: "amber" },
+  { window: "Morning (6 AM–12 PM)", detail: "14 recorded leads · $2,832 spend", badge: "Building signal (n=14)", tone: "blue" },
+  { window: "Midday (12 PM–6 PM)", detail: "21 recorded leads · $4,522 spend", badge: "Reliable (n=21)", tone: "purple" },
+  { window: "Prime Evening (6 PM–12 AM)", detail: "29 recorded leads · $2,787 spend", badge: "Strongest proof (n=29)", tone: "emerald" },
+]
+
+const AUDIENCE_METRICS = [
+  { label: "Frequency Pressure (7D)", value: "3.6x (watch > 2.5x)", pct: 82, bar: "bg-rose-500", text: "text-rose-600" },
+  { label: "3-Second Hook Hold", value: "19.4% (goal > 27%)", pct: 52, bar: "bg-amber-500", text: "text-amber-600" },
+  { label: "ThruPlay Retention", value: "9.8% (goal > 15%)", pct: 44, bar: "bg-amber-500", text: "text-amber-600" },
+  { label: "First-Time Viewer Share", value: "48% (goal > 72%)", pct: 48, bar: "bg-rose-500", text: "text-rose-600" },
+]
 
 export function AuditWalkthrough() {
   return (
     <section id="audit-walkthrough" className="relative scroll-mt-24 bg-[#FBF9FE] lg:scroll-mt-28">
-      <div className="relative overflow-hidden py-14 sm:py-20">
-        {/* Ambient background glows */}
+      <div className="relative overflow-hidden py-16 sm:py-24">
         <div className="pointer-events-none absolute left-0 top-1/4 h-96 w-96 -translate-x-1/2 rounded-full bg-purple-200/30 blur-3xl" />
         <div className="pointer-events-none absolute bottom-1/4 right-0 h-96 w-96 translate-x-1/3 rounded-full bg-indigo-200/30 blur-3xl" />
 
-        <div className="relative z-10 mx-auto h-full w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="space-y-14 sm:space-y-20 lg:space-y-24">
-            {/* ========================================================================= */}
-            {/* STEP 1: The gap                                                           */}
-            {/* ========================================================================= */}
-            <div className="grid grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-14" aria-hidden="false">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white border border-purple-200/70 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-purple-700 mb-4">
+              Illustrative 30-Day Audit Walkthrough
+            </span>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Every visual below uses an illustrative sample account ($11,420 spend, 68 recorded leads) to demonstrate how Growcin structures diagnostic findings.
+            </p>
+          </div>
+
+          <div className="space-y-16 sm:space-y-24">
+            {/* STEP 1: Spend vs Return */}
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
               <div className="space-y-5 lg:col-span-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A855F7]">The gap</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A855F7]">
+                  01 &middot; Daypart Efficiency
+                </p>
                 <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                  Budget follows volume,{" "}
+                  Delivery chases clicks,{" "}
                   <span className="font-serif-accent font-normal italic text-[#A855F7]">
-                    not return
+                    not peak buyer hours
                   </span>
                 </h2>
-                <p className="text-base font-normal leading-relaxed text-slate-600 sm:text-lg">
-                  Split the last 30 days into four windows and read two columns side by side: the share of budget each window takes, and the return it gives back. Afternoon holds 42.4% of the spend at 1.78x. Evening returns 2.11x on 26.6%. Nothing is broken here — the money is simply sitting where the volume is.
+                <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
+                  Group the past 30 days into four time blocks and compare spend share beside return. Midday absorbs 39.6% of total spend at 1.88x ROAS, while evening converts at 2.46x on 24.4%. Your money isn&apos;t broken—it&apos;s simply clustered where competition is loudest.
                 </p>
               </div>
 
               <div className="lg:col-span-7">
-                <div className="relative flex flex-col overflow-hidden rounded-3xl border border-purple-100/60 bg-gradient-to-br from-purple-50/60 via-white to-purple-50/40 p-4 shadow-[0_10px_40px_rgba(168,85,247,0.06)] sm:p-5 md:p-6 lg:min-h-[520px]">
-                  <div className="flex items-start justify-between gap-2 sm:gap-3">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_rgba(109,40,217,0.10)] sm:h-9 sm:w-9 text-[#A855F7]">
+                <div className="rounded-3xl border border-purple-100/70 bg-gradient-to-br from-purple-50/60 via-white to-purple-50/40 p-5 sm:p-6 shadow-[0_10px_40px_rgba(168,85,247,0.06)]">
+                  <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 mb-4">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-xs text-[#A855F7]">
                         <span className="material-symbols-outlined text-lg">schedule</span>
                       </span>
                       <div>
-                        <p className="text-[13px] font-bold tracking-tight text-slate-900">Budget by Time of Day</p>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">Share vs return · Last 30 days</p>
+                        <p className="text-[13px] font-bold text-slate-900">Spend Share by Daypart</p>
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">
+                          Last 30 days &middot; Avg ROAS 1.94x
+                        </p>
                       </div>
                     </div>
-                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2 py-1 text-[8px] font-bold tracking-[0.06em] text-purple-700 shadow-[0_1px_4px_rgba(109,40,217,0.08)] sm:text-[9px] sm:tracking-[0.08em]">
-                      SAMPLE ACCOUNT
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-purple-700 border border-purple-100">
+                      Illustrative Sample
                     </span>
                   </div>
 
-                  <div className="mt-4 flex min-h-0 flex-1 flex-col justify-between rounded-2xl border border-purple-50 bg-white p-4 shadow-[0_4px_16px_rgba(0,0,0,0.04)]">
-                    <div className="grid grid-cols-[62px_minmax(0,1fr)_94px] gap-2 px-2 sm:grid-cols-[92px_minmax(0,1fr)_minmax(0,1fr)] sm:gap-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400 pb-2 border-b border-slate-50">
-                      <span>Window</span>
-                      <span>Share of budget</span>
-                      <span className="pl-2 sm:pl-3">Return vs avg — 1.86x</span>
+                  <div className="rounded-2xl border border-purple-50 bg-white p-3 sm:p-4 space-y-2.5 shadow-xs">
+                    <div className="grid grid-cols-[80px_1fr_72px] sm:grid-cols-[110px_1fr_104px] gap-2 px-1.5 sm:px-2 pb-2 border-b border-slate-100 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                      <span>Block</span>
+                      <span>Budget share</span>
+                      <span className="text-right">ROAS</span>
                     </div>
-
-                    <div className="space-y-3 py-2">
-                      <div className="grid grid-cols-[62px_minmax(0,1fr)_94px] items-center gap-2 rounded-xl px-2 py-2 sm:grid-cols-[92px_minmax(0,1fr)_minmax(0,1fr)] sm:gap-3 hover:bg-purple-50/40 transition-colors">
-                        <div>
-                          <p className="text-[12px] font-semibold text-slate-700">Night</p>
-                          <p className="text-[10px] tabular-nums text-slate-400">12AM–6AM</p>
+                    {DAYPART_ROWS.map((row) => (
+                      <div
+                        key={row.label}
+                        className={cn(
+                          "grid grid-cols-[80px_1fr_72px] sm:grid-cols-[110px_1fr_104px] items-center gap-2 rounded-xl px-1.5 sm:px-2 py-2.5",
+                          row.strong ? "bg-purple-50/70 border border-purple-200/60" : "hover:bg-slate-50"
+                        )}
+                      >
+                        <div className="min-w-0">
+                          <p className={cn("text-[11px] sm:text-xs font-bold truncate", row.strong ? "text-purple-900" : "text-slate-700")}>
+                            {row.label}
+                          </p>
+                          <p className="text-[9px] sm:text-[10px] tabular-nums text-slate-400 whitespace-nowrap">{row.range}</p>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <div className="h-3.5 rounded-r-full bg-[#A78BFA]" style={{ width: "8.3%" }} />
-                          <span className="text-[10px] font-medium tabular-nums text-slate-500">8.3%</span>
+                        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                          <div className="h-2.5 sm:h-3 flex-1 min-w-[36px] max-w-[180px] rounded-full bg-slate-100 overflow-hidden">
+                            <div
+                              className={cn("h-full rounded-full", row.strong ? "bg-[#7C3AED]" : "bg-[#C4B5FD]")}
+                              style={{ width: `${row.share * 2.1}%` }}
+                            />
+                          </div>
+                          <span className="text-[10px] sm:text-[11px] font-mono font-semibold text-slate-500 shrink-0">{row.share}%</span>
                         </div>
-                        <div className="border-l border-slate-100 pl-2 sm:pl-3">
-                          <p className="text-[12px] font-semibold tabular-nums text-slate-900">1.80x</p>
-                          <p className="text-[10px] font-semibold text-rose-500">−0.06 vs avg</p>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-[62px_minmax(0,1fr)_94px] items-center gap-2 rounded-xl px-2 py-2 sm:grid-cols-[92px_minmax(0,1fr)_minmax(0,1fr)] sm:gap-3 hover:bg-purple-50/40 transition-colors">
-                        <div>
-                          <p className="text-[12px] font-semibold text-slate-700">Morning</p>
-                          <p className="text-[10px] tabular-nums text-slate-400">6AM–12PM</p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <div className="h-3.5 rounded-r-full bg-[#A78BFA]" style={{ width: "22.7%" }} />
-                          <span className="text-[10px] font-medium tabular-nums text-slate-500">22.7%</span>
-                        </div>
-                        <div className="border-l border-slate-100 pl-2 sm:pl-3">
-                          <p className="text-[12px] font-semibold tabular-nums text-slate-900">1.74x</p>
-                          <p className="text-[10px] font-semibold text-rose-500">−0.12 vs avg</p>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-[62px_minmax(0,1fr)_94px] items-center gap-2 rounded-xl px-2 py-2 sm:grid-cols-[92px_minmax(0,1fr)_minmax(0,1fr)] sm:gap-3 bg-purple-50/30">
-                        <div>
-                          <p className="text-[12px] font-semibold text-slate-700">Afternoon</p>
-                          <p className="text-[10px] tabular-nums text-slate-400">12PM–6PM</p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <div className="h-3.5 rounded-r-full bg-[#A78BFA]" style={{ width: "42.4%" }} />
-                          <span className="text-[10px] font-medium tabular-nums text-slate-500">42.4%</span>
-                        </div>
-                        <div className="border-l border-slate-100 pl-2 sm:pl-3">
-                          <p className="text-[12px] font-semibold tabular-nums text-slate-900">1.78x</p>
-                          <p className="text-[10px] font-semibold text-rose-500">−0.08 vs avg</p>
+                        <div className="text-right border-l border-slate-100 pl-2 shrink-0">
+                          <p className={cn("text-[11px] sm:text-xs font-bold tabular-nums", row.strong ? "text-purple-900" : "text-slate-900")}>
+                            {row.roas}
+                          </p>
+                          <p className={cn("text-[9px] sm:text-[10px] font-semibold whitespace-nowrap", row.strong ? "text-emerald-600" : "text-rose-500")}>
+                            {row.delta}
+                          </p>
                         </div>
                       </div>
-
-                      <div className="grid grid-cols-[62px_minmax(0,1fr)_94px] items-center gap-2 rounded-xl px-2 py-2 sm:grid-cols-[92px_minmax(0,1fr)_minmax(0,1fr)] sm:gap-3 bg-purple-50/60 border border-purple-200/60">
-                        <div>
-                          <p className="text-[12px] font-bold text-purple-900">Evening</p>
-                          <p className="text-[10px] tabular-nums text-purple-600 font-medium">6PM–12AM</p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <div className="h-3.5 rounded-r-full bg-[#7C3AED]" style={{ width: "26.6%" }} />
-                          <span className="text-[10px] font-bold tabular-nums text-purple-900">26.6%</span>
-                        </div>
-                        <div className="border-l border-purple-200 pl-2 sm:pl-3">
-                          <p className="text-[12px] font-bold tabular-nums text-purple-900">2.11x</p>
-                          <p className="text-[10px] font-bold text-emerald-600">+0.25 vs avg</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                      <span>30-day window · 1,428 conversions</span>
-                      <span className="font-semibold text-purple-700">Best ROAS: Evening</span>
+                    ))}
+                    <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                      <span>$11,420 spend &middot; 68 recorded leads</span>
+                      <span className="font-semibold text-purple-700">Strongest: Prime Evening</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* ========================================================================= */}
-            {/* STEP 2: The dead hours                                                    */}
-            {/* ========================================================================= */}
-            <div className="grid grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-14" aria-hidden="false">
+            {/* STEP 2: Quiet Hours */}
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
               <div className="space-y-5 lg:col-span-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A855F7]">The dead hours</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A855F7]">
+                  02 &middot; Low-Intent Hours
+                </p>
                 <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                  Subtract waste{" "}
+                  Trim quiet hours{" "}
                   <span className="font-serif-accent font-normal italic text-[#A855F7]">
-                    before you add budget
+                    before adding budget
                   </span>
                 </h2>
-                <p className="text-base font-normal leading-relaxed text-slate-600 sm:text-lg">
-                  Today’s spend landed in seven hours out of twenty-four, and $456.71 of it fell between 12AM and 5AM — a window where almost nothing converts. That money is already yours. Taking dead hours back does not depend on any comparison being right.
+                <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
+                  In this sample window, $318.40 ran between 1 AM and 5 AM with zero qualified leads recorded. Reclaiming unproductive overnight delivery is the fastest efficiency win available—without touching your creative or increasing ad spend.
                 </p>
               </div>
 
               <div className="lg:col-span-7">
-                <div className="relative flex flex-col overflow-hidden rounded-3xl border border-purple-100/60 bg-gradient-to-br from-purple-50/60 via-white to-purple-50/40 p-4 shadow-[0_10px_40px_rgba(168,85,247,0.06)] sm:p-5 md:p-6 lg:min-h-[520px]">
-                  <div className="flex items-start justify-between gap-2 sm:gap-3">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_rgba(109,40,217,0.10)] sm:h-9 sm:w-9 text-[#A855F7]">
-                        <span className="material-symbols-outlined text-lg">dark_mode</span>
+                <div className="rounded-3xl border border-purple-100/70 bg-gradient-to-br from-purple-50/60 via-white to-purple-50/40 p-5 sm:p-6 shadow-[0_10px_40px_rgba(168,85,247,0.06)]">
+                  <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 mb-4">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-xs text-[#A855F7]">
+                        <span className="material-symbols-outlined text-lg">bedtime</span>
                       </span>
                       <div>
-                        <p className="text-[13px] font-bold tracking-tight text-slate-900">Spend by Hour</p>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">Which hours carried spend · Today</p>
+                        <p className="text-[13px] font-bold text-slate-900">Hourly Spend Distribution</p>
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">
+                          24-hour delivery curve &middot; Sample
+                        </p>
                       </div>
                     </div>
-                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2 py-1 text-[8px] font-bold tracking-[0.06em] text-purple-700 shadow-[0_1px_4px_rgba(109,40,217,0.08)] sm:text-[9px] sm:tracking-[0.08em]">
-                      SAMPLE ACCOUNT
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-purple-700 border border-purple-100">
+                      Illustrative Sample
                     </span>
                   </div>
 
-                  <div className="mt-4 flex min-h-0 flex-1 flex-col justify-between rounded-2xl border border-purple-50 bg-white p-4 shadow-[0_4px_16px_rgba(0,0,0,0.04)]">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500 pb-3 border-b border-slate-50">
+                  <div className="rounded-2xl border border-purple-50 bg-white p-4 shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500 pb-3 border-b border-slate-100">
                       <div className="flex items-center gap-4">
                         <span className="flex items-center gap-1.5">
-                          <span className="h-2.5 w-2.5 rounded-[3px] bg-rose-500" />
-                          Waste <span className="text-slate-400 font-mono">5 hrs ($456.71)</span>
+                          <span className="h-2.5 w-2.5 rounded-xs bg-rose-400" />
+                          Low-intent (4 hrs &middot; $318.40)
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <span className="h-2.5 w-2.5 rounded-[3px] bg-purple-600" />
-                          Active <span className="text-slate-400 font-mono">2 hrs</span>
+                          <span className="h-2.5 w-2.5 rounded-xs bg-[#7C3AED]" />
+                          Peak hours
                         </span>
                       </div>
-                      <span className="text-rose-600 font-semibold bg-rose-50 px-2 py-0.5 rounded-md text-[10px]">
-                        0 Conversions Recorded
+                      <span className="text-rose-700 font-semibold bg-rose-50 px-2 py-0.5 rounded-md text-[10px]">
+                        0 Leads Logged
                       </span>
                     </div>
 
-                    <div className="py-6 flex items-end justify-between gap-1 h-44">
-                      {Array.from({ length: 24 }).map((_, h) => {
-                        const isWaste = h >= 0 && h <= 4
-                        const isPeak = h === 19 || h === 20
-                        const height = isWaste ? 48 + h * 7 : isPeak ? 84 + (h === 20 ? 12 : 0) : 18 + (h * 5) % 28
+                    <div className="py-6 flex items-end justify-between gap-[2px] sm:gap-1 h-44">
+                      {HOURLY_PROFILE.map((height, h) => {
+                        const isWaste = h >= 1 && h <= 4
+                        const isPeak = h >= 18 && h <= 22
                         return (
                           <div key={h} className="flex-1 h-full flex flex-col justify-end items-center gap-1">
                             <div
                               className={cn(
-                                "w-full rounded-t-sm transition-all",
-                                isWaste ? "bg-rose-400/90" : isPeak ? "bg-purple-600" : "bg-slate-200"
+                                "w-full rounded-t-xs",
+                                isWaste ? "bg-rose-400" : isPeak ? "bg-[#7C3AED]" : "bg-slate-200"
                               )}
                               style={{ height: `${height}%` }}
                             />
-                            <span className="text-[9px] font-mono text-slate-500">
+                            <span className="text-[9px] font-mono text-slate-400">
                               {h % 4 === 0 ? `${h}h` : ""}
                             </span>
                           </div>
@@ -199,215 +207,152 @@ export function AuditWalkthrough() {
                       })}
                     </div>
 
-                    <div className="p-3 bg-rose-50/70 border border-rose-100 rounded-xl flex items-center justify-between text-xs text-rose-800">
-                      <span className="flex items-center gap-1.5 font-medium">
-                        <span className="material-symbols-outlined text-base text-rose-500">warning</span>
-                        12 AM – 5 AM: $456.71 spent without a single qualified lead
+                    <div className="p-3 bg-rose-50/70 border border-rose-100 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-rose-900">
+                      <span className="font-medium">
+                        1 AM–5 AM spent <strong>$318.40</strong> with no qualified leads.
                       </span>
-                      <span className="font-bold text-rose-700">Immediate recovery</span>
+                      <span className="font-bold text-rose-700">Suggested cut window</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* ========================================================================= */}
-            {/* STEP 3: The evidence                                                      */}
-            {/* ========================================================================= */}
-            <div className="grid grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-14" aria-hidden="false">
+            {/* STEP 3: Sample Size */}
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
               <div className="space-y-5 lg:col-span-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A855F7]">The evidence</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A855F7]">
+                  03 &middot; Conversion Volume
+                </p>
                 <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                  Count the conversions{" "}
+                  Check lead count{" "}
                   <span className="font-serif-accent font-normal italic text-[#A855F7]">
-                    behind the rate
+                    before trusting rates
                   </span>
                 </h2>
-                <p className="text-base font-normal leading-relaxed text-slate-600 sm:text-lg">
-                  Every comparison rests on a number of conversions, and this account has around fifty. Three sit in the night window against twenty-one in the afternoon. Men 45–54 click at 6.64% on $507 with no conversions reported at all — a hypothesis to test, not a segment to fund.
+                <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
+                  Out of 68 recorded leads, overnight carries only 4 while prime evening delivers 29. One older feed cohort clicked at 5.9% on $384 spent with zero recorded conversions—a clear reminder to isolate click-heavy segments before funding them.
                 </p>
               </div>
 
               <div className="lg:col-span-7">
-                <div className="relative flex flex-col overflow-hidden rounded-3xl border border-purple-100/60 bg-gradient-to-br from-purple-50/60 via-white to-purple-50/40 p-4 shadow-[0_10px_40px_rgba(168,85,247,0.06)] sm:p-5 md:p-6 lg:min-h-[520px]">
-                  <div className="flex items-start justify-between gap-2 sm:gap-3">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_rgba(109,40,217,0.10)] sm:h-9 sm:w-9 text-[#A855F7]">
-                        <span className="material-symbols-outlined text-lg">troubleshoot</span>
+                <div className="rounded-3xl border border-purple-100/70 bg-gradient-to-br from-purple-50/60 via-white to-purple-50/40 p-5 sm:p-6 shadow-[0_10px_40px_rgba(168,85,247,0.06)]">
+                  <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 mb-4">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-xs text-[#A855F7]">
+                        <span className="material-symbols-outlined text-lg">fact_check</span>
                       </span>
                       <div>
-                        <p className="text-[13px] font-bold tracking-tight text-slate-900">Evidence Behind Each Split</p>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">What is converting · Last 30 days</p>
+                        <p className="text-[13px] font-bold text-slate-900">Evidence Behind Every Split</p>
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">
+                          Conversion count vs click rate
+                        </p>
                       </div>
                     </div>
-                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2 py-1 text-[8px] font-bold tracking-[0.06em] text-purple-700 shadow-[0_1px_4px_rgba(109,40,217,0.08)] sm:text-[9px] sm:tracking-[0.08em]">
-                      SAMPLE ACCOUNT
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-purple-700 border border-purple-100">
+                      Illustrative Sample
                     </span>
                   </div>
 
-                  <div className="mt-4 flex min-h-0 flex-1 flex-col justify-between rounded-2xl border border-purple-50 bg-white p-4 shadow-[0_4px_16px_rgba(0,0,0,0.04)]">
-                    <p className="text-[12px] font-bold text-slate-900 pb-2 border-b border-slate-50">
-                      Conversions by time of day &amp; Statistical Confidence
-                    </p>
-
-                    <div className="space-y-3 py-2">
-                      <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
+                  <div className="rounded-2xl border border-purple-50 bg-white p-4 space-y-3 shadow-xs">
+                    {CONFIDENCE_ROWS.map((row) => (
+                      <div key={row.window} className="p-3 bg-slate-50 rounded-xl flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <span className="text-xs font-semibold text-slate-700">Night (12AM–6AM)</span>
-                          <p className="text-[10px] text-slate-400">3 conversions · $507 spent</p>
+                          <span className="text-xs font-bold text-slate-800">{row.window}</span>
+                          <p className="text-[10px] text-slate-500">{row.detail}</p>
                         </div>
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
-                          Low Confidence (n=3)
+                        <span
+                          className={cn(
+                            "px-2.5 py-1 rounded-full text-[10px] font-bold",
+                            row.tone === "amber" && "bg-amber-100 text-amber-800",
+                            row.tone === "blue" && "bg-blue-100 text-blue-800",
+                            row.tone === "purple" && "bg-purple-100 text-purple-800",
+                            row.tone === "emerald" && "bg-emerald-100 text-emerald-800"
+                          )}
+                        >
+                          {row.badge}
                         </span>
                       </div>
-
-                      <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
-                        <div>
-                          <span className="text-xs font-semibold text-slate-700">Morning (6AM–12PM)</span>
-                          <p className="text-[10px] text-slate-400">11 conversions · $1,380 spent</p>
-                        </div>
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">
-                          Moderate Confidence (n=11)
-                        </span>
-                      </div>
-
-                      <div className="p-3 bg-purple-50/60 rounded-xl flex items-center justify-between border border-purple-100">
-                        <div>
-                          <span className="text-xs font-semibold text-purple-900">Afternoon (12PM–6PM)</span>
-                          <p className="text-[10px] text-purple-600">21 conversions · $2,580 spent</p>
-                        </div>
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-purple-200/80 text-purple-900">
-                          High Confidence (n=21)
-                        </span>
-                      </div>
-
-                      <div className="p-3 bg-emerald-50/60 rounded-xl flex items-center justify-between border border-emerald-100">
-                        <div>
-                          <span className="text-xs font-semibold text-emerald-900">Evening (6PM–12AM)</span>
-                          <p className="text-[10px] text-emerald-600">15 conversions · $1,620 spent (2.11x ROAS)</p>
-                        </div>
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-200/80 text-emerald-900">
-                          High Confidence (n=15)
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="text-[11px] text-slate-500 pt-2 border-t border-slate-100">
-                      Decisions based on statistical validity, preventing premature pauses on viable sets.
+                    ))}
+                    <div className="p-3 bg-amber-50/70 border border-amber-200/80 rounded-xl text-xs text-amber-950">
+                      <strong>Watch-out:</strong> Ages 55–64 on Feed produced a 5.9% CTR on $384 spend with 0 leads—flagged as a hypothesis to isolate, not scale.
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* ========================================================================= */}
-            {/* STEP 4: The other axis                                                    */}
-            {/* ========================================================================= */}
-            <div className="grid grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-14" aria-hidden="false">
+            {/* STEP 4: Audience & Creative */}
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
               <div className="space-y-5 lg:col-span-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A855F7]">The other axis</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A855F7]">
+                  04 &middot; Reach &amp; Fatigue
+                </p>
                 <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                  Hours are one axis,{" "}
+                  Look beyond timing to{" "}
                   <span className="font-serif-accent font-normal italic text-[#A855F7]">
-                    not the only one
+                    audience &amp; creative
                   </span>
                 </h2>
-                <p className="text-base font-normal leading-relaxed text-slate-600 sm:text-lg">
-                  The same test — share against return — runs on who you reach, not just when. This account reaches 1M against an ideal core of 5M: too narrow to give delivery room to optimise. The widest gaps are where the next edit belongs, once this one has settled.
+                <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
+                  The same efficiency lens checks who sees your ads and how often. This sample reaches 840K people against a 4.2M recommended pool—creating rising frequency, falling hook hold, and 26% overlap with warm retargeting.
                 </p>
               </div>
 
               <div className="lg:col-span-7">
-                <div className="relative flex flex-col overflow-hidden rounded-3xl border border-purple-100/60 bg-gradient-to-br from-purple-50/60 via-white to-purple-50/40 p-4 shadow-[0_10px_40px_rgba(168,85,247,0.06)] sm:p-5 md:p-6 lg:min-h-[520px]">
-                  <div className="flex items-start justify-between gap-2 sm:gap-3">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_rgba(109,40,217,0.10)] sm:h-9 sm:w-9 text-[#A855F7]">
+                <div className="rounded-3xl border border-purple-100/70 bg-gradient-to-br from-purple-50/60 via-white to-purple-50/40 p-5 sm:p-6 shadow-[0_10px_40px_rgba(168,85,247,0.06)]">
+                  <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 mb-4">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-xs text-[#A855F7]">
                         <span className="material-symbols-outlined text-lg">groups</span>
                       </span>
                       <div>
-                        <p className="text-[13px] font-bold tracking-tight text-slate-900">Audience Health</p>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">Nine dimensions vs target · Last 30 days</p>
+                        <p className="text-[13px] font-bold text-slate-900">Audience &amp; Creative Health</p>
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">
+                          Pool: 840K vs 4.2M target
+                        </p>
                       </div>
                     </div>
-                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2 py-1 text-[8px] font-bold tracking-[0.06em] text-purple-700 shadow-[0_1px_4px_rgba(109,40,217,0.08)] sm:text-[9px] sm:tracking-[0.08em]">
-                      SAMPLE ACCOUNT
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-purple-700 border border-purple-100">
+                      Illustrative Sample
                     </span>
                   </div>
 
-                  <div className="mt-4 flex min-h-0 flex-1 flex-col justify-between rounded-2xl border border-purple-50 bg-white p-4 shadow-[0_4px_16px_rgba(0,0,0,0.04)]">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-50">
-                      <p className="text-[12px] font-bold text-slate-900">Audience Metrics vs Optimal Target</p>
-                      <span className="text-[10px] font-mono text-purple-600 bg-purple-50 px-2 py-0.5 rounded">
-                        Audience: 1.1M / Target: 5.0M
-                      </span>
-                    </div>
-
-                    <div className="space-y-3 py-2">
-                      <div>
+                  <div className="rounded-2xl border border-purple-50 bg-white p-4 space-y-4 shadow-xs">
+                    {AUDIENCE_METRICS.map((m) => (
+                      <div key={m.label}>
                         <div className="flex justify-between text-xs font-medium mb-1">
-                          <span className="text-slate-600">Frequency Saturation</span>
-                          <span className="text-rose-600 font-bold">3.8 (High risk &gt; 2.2)</span>
+                          <span className="text-slate-700 font-semibold">{m.label}</span>
+                          <span className={cn("font-mono font-bold", m.text)}>{m.value}</span>
                         </div>
                         <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-rose-500 rounded-full" style={{ width: "85%" }} />
+                          <div className={cn("h-full rounded-full", m.bar)} style={{ width: `${m.pct}%` }} />
                         </div>
                       </div>
-
-                      <div>
-                        <div className="flex justify-between text-xs font-medium mb-1">
-                          <span className="text-slate-600">Hook Rate</span>
-                          <span className="text-amber-600 font-bold">18.2% (Target: &gt; 28%)</span>
-                        </div>
-                        <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-amber-500 rounded-full" style={{ width: "55%" }} />
-                        </div>
-                      </div>
-
-                      <div>
-                        <div className="flex justify-between text-xs font-medium mb-1">
-                          <span className="text-slate-600">Hold Rate (ThruPlay)</span>
-                          <span className="text-amber-600 font-bold">8.4% (Target: &gt; 15%)</span>
-                        </div>
-                        <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-amber-500 rounded-full" style={{ width: "42%" }} />
-                        </div>
-                      </div>
-
-                      <div>
-                        <div className="flex justify-between text-xs font-medium mb-1">
-                          <span className="text-slate-600">First-Time Impression Ratio</span>
-                          <span className="text-rose-600 font-bold">44% (Target: &gt; 70%)</span>
-                        </div>
-                        <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-rose-500 rounded-full" style={{ width: "44%" }} />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="p-2.5 bg-purple-50 rounded-xl text-[11px] text-purple-900 font-medium">
-                      Audience fatigue detected: Expanding lookback to 180 days unlocks 3.2M fresh buyers.
+                    ))}
+                    <div className="p-3 bg-purple-50 border border-purple-100 rounded-xl text-xs text-purple-950 font-medium">
+                      26% overlap detected with Warm Video Viewers. Exclude 30-day video engagers from prospecting before scaling spend.
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* ========================================================================= */}
-            {/* STEP 5: The move                                                          */}
-            {/* ========================================================================= */}
-            <div className="grid grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-14" aria-hidden="false">
+            {/* STEP 5: Single Edit */}
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
               <div className="space-y-5 lg:col-span-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A855F7]">The move</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A855F7]">
+                  05 &middot; Disciplined Execution
+                </p>
                 <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                  One edit,{" "}
+                  Ship one measured edit,{" "}
                   <span className="font-serif-accent font-normal italic text-[#A855F7]">
-                    then leave it alone
+                    then let it settle
                   </span>
                 </h2>
-                <p className="text-base font-normal leading-relaxed text-slate-600 sm:text-lg">
-                  Nothing here asks for a bigger budget. Move $403.17 out of morning and into evening — one ad set, on a lifetime budget so the hours can be scheduled at all. Then stop, and judge it on conversions once the ad set is out of learning.
+                <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
+                  Instead of churning ten settings at once, shift $290/day from weak overnight and midday slots into scheduled 6 PM–11 PM pacing on one ad set. Wait until learning stabilizes, then review qualified lead volume.
                 </p>
-
                 <div className="pt-2">
                   <a
                     href="https://forms.gle/36tzEAi9VzfcBD9EA"
@@ -415,7 +360,7 @@ export function AuditWalkthrough() {
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-2 text-base font-semibold text-purple-600 transition-colors hover:text-purple-700"
                   >
-                    <span>Get your free audit</span>
+                    <span>Get your free read-only audit</span>
                     <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">
                       arrow_forward
                     </span>
@@ -424,61 +369,62 @@ export function AuditWalkthrough() {
               </div>
 
               <div className="lg:col-span-7">
-                <div className="relative flex flex-col overflow-hidden rounded-3xl border border-purple-100/60 bg-gradient-to-br from-purple-50/60 via-white to-purple-50/40 p-4 shadow-[0_10px_40px_rgba(168,85,247,0.06)] sm:p-5 md:p-6 lg:min-h-[520px]">
-                  <div className="flex items-start justify-between gap-2 sm:gap-3">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_rgba(109,40,217,0.10)] sm:h-9 sm:w-9 text-[#A855F7]">
-                        <span className="material-symbols-outlined text-lg">swap_horiz</span>
+                <div className="rounded-3xl border border-purple-100/70 bg-gradient-to-br from-purple-50/60 via-white to-purple-50/40 p-5 sm:p-6 shadow-[0_10px_40px_rgba(168,85,247,0.06)]">
+                  <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 mb-4">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-xs text-[#A855F7]">
+                        <span className="material-symbols-outlined text-lg">route</span>
                       </span>
                       <div>
-                        <p className="text-[13px] font-bold tracking-tight text-slate-900">The Move</p>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">One ad set · One edit</p>
+                        <p className="text-[13px] font-bold text-slate-900">Recommended Rebalance</p>
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">
+                          Human-approved &middot; One ad set
+                        </p>
                       </div>
                     </div>
-                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2 py-1 text-[8px] font-bold tracking-[0.06em] text-purple-700 shadow-[0_1px_4px_rgba(109,40,217,0.08)] sm:text-[9px] sm:tracking-[0.08em]">
-                      SAMPLE ACCOUNT
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-purple-700 border border-purple-100">
+                      Illustrative Sample
                     </span>
                   </div>
 
-                  <div className="mt-4 flex min-h-0 flex-1 flex-col justify-between rounded-2xl border border-purple-50 bg-white p-4 shadow-[0_4px_16px_rgba(0,0,0,0.04)]">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-50">
-                      <p className="text-[12px] font-bold text-slate-900">Recommended Allocation Rebalance</p>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                        Zero Ad Spend Added
+                  <div className="rounded-2xl border border-purple-50 bg-white p-4 space-y-4 shadow-xs">
+                    <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                      <span className="text-xs font-bold text-slate-900">Allocation Shift &middot; Ad Set #2</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                        $0 Extra Spend
                       </span>
                     </div>
 
-                    <div className="p-4 bg-purple-50/60 rounded-xl border border-purple-100 my-2">
-                      <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
-                        <span>Current: Morning 6AM–12PM</span>
-                        <span className="text-rose-600 font-mono">-$403.17 / day</span>
+                    <div className="p-4 bg-purple-50/60 rounded-xl border border-purple-100 space-y-3">
+                      <div>
+                        <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                          <span>Trim: 1 AM–5 AM &amp; low-ROAS midday</span>
+                          <span className="text-rose-600 font-mono">−$290 / day</span>
+                        </div>
+                        <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
+                          <div className="h-full bg-rose-400 rounded-full w-[38%]" />
+                        </div>
                       </div>
-                      <div className="h-2 bg-slate-200 rounded-full mb-4">
-                        <div className="h-full bg-rose-400 rounded-full" style={{ width: "35%" }} />
-                      </div>
-
-                      <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
-                        <span>Target: Evening 6PM–12AM</span>
-                        <span className="text-emerald-600 font-mono">+$403.17 / day</span>
-                      </div>
-                      <div className="h-2 bg-slate-200 rounded-full">
-                        <div className="h-full bg-emerald-500 rounded-full" style={{ width: "75%" }} />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 py-1 text-center">
-                      <div className="p-2.5 bg-slate-50 rounded-xl">
-                        <span className="text-[10px] text-slate-400 uppercase font-semibold">Projected ROAS</span>
-                        <p className="text-base font-bold text-emerald-600">+18.4% Lift</p>
-                      </div>
-                      <div className="p-2.5 bg-slate-50 rounded-xl">
-                        <span className="text-[10px] text-slate-400 uppercase font-semibold">Monthly Saved</span>
-                        <p className="text-base font-bold text-purple-700">$1,612 / mo</p>
+                      <div>
+                        <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                          <span>Focus: 6 PM–11 PM buyer window</span>
+                          <span className="text-emerald-600 font-mono">+$290 / day</span>
+                        </div>
+                        <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
+                          <div className="h-full bg-emerald-500 rounded-full w-[78%]" />
+                        </div>
                       </div>
                     </div>
 
-                    <div className="pt-2 text-[11px] text-slate-500 border-t border-slate-100">
-                      One change applied cleanly. No account disturbance.
+                    <div className="grid grid-cols-2 gap-3 text-center">
+                      <div className="p-3 bg-slate-50 rounded-xl">
+                        <span className="text-[10px] text-slate-400 uppercase font-semibold">Redirected Monthly</span>
+                        <p className="text-base font-bold text-purple-700 font-mono">$1,180–$1,520</p>
+                      </div>
+                      <div className="p-3 bg-slate-50 rounded-xl">
+                        <span className="text-[10px] text-slate-400 uppercase font-semibold">Review Timing</span>
+                        <p className="text-base font-bold text-slate-900">Post-learning exit</p>
+                      </div>
                     </div>
                   </div>
                 </div>

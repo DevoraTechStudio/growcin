@@ -52,10 +52,10 @@ export function AnalyticsProvider() {
 
       const href = anchor.getAttribute("href") || ""
       const isAuditForm = href.includes("forms.gle")
-      const isCalendar = href.includes("calendar.google.com")
-      if (!isAuditForm && !isCalendar) return
+      const isWhatsAppBooking = href.includes("wa.me")
+      if (!isAuditForm && !isWhatsAppBooking) return
 
-      const eventName = isAuditForm ? "audit_form_clicked" : "audit_call_clicked"
+      const eventName = isAuditForm ? "audit_form_clicked" : "whatsapp_booking_clicked"
       const buttonText = anchor.textContent?.trim() || "CTA"
       const pagePath = window.location.pathname
 

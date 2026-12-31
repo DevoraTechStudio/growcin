@@ -2,8 +2,8 @@
 
 import * as React from "react"
 
-const CALENDAR_LINK =
-  "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ13LgvF5NejuXGRDqvS4VUR584JG2eqrImNEgVHMAWh9kqyTawLvPA3wSwpXWaOq7zhgGCHWkeq"
+const WHATSAPP_WALKTHROUGH_LINK =
+  "https://wa.me/918866314513?text=Hi%20Growcin%2C%20I%20would%20like%20to%20book%20a%20walkthrough."
 
 export function FinalCTA() {
   return (
@@ -35,12 +35,12 @@ export function FinalCTA() {
                 Audit My Campaigns
               </a>
               <a
-                href={CALENDAR_LINK}
+                href={WHATSAPP_WALKTHROUGH_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-8 py-3.5 bg-white/15 border border-white/30 text-white text-base font-semibold rounded-full hover:bg-white/25 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 w-full sm:w-auto backdrop-blur-sm cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
                 Book Walkthrough
               </a>
             </div>
