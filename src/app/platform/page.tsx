@@ -72,7 +72,7 @@ const PLATFORM_FAQS = [
   {
     title: "What permissions are needed for the audit and Entry plan?",
     content:
-      "Strictly read-only access. Growcin cannot change budgets, pause ads, edit audiences, or publish copy during the free audit or on the Entry plan.",
+      "Strictly read-only access. Growcin cannot change budgets, pause ads, edit audiences, or publish copy during an account audit or on the Entry plan.",
   },
   {
     title: "How do opt-in CPA guardrails differ from recommendations?",
@@ -133,7 +133,7 @@ export default function PlatformPage() {
               rel="noopener noreferrer"
               className="px-8 py-4 bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-purple-700 hover:to-indigo-700 text-white font-semibold rounded-full shadow-lg shadow-purple-500/25 transition-all hover:-translate-y-0.5"
             >
-              Get Free Read-Only Audit
+              Request Read-Only Audit
             </a>
             <a
               href="#pipeline"

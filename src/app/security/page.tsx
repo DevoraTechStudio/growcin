@@ -45,9 +45,9 @@ const PERMISSIONS_ROWS = [
 
 const SECURITY_FAQS = [
   {
-    question: "Can Growcin make edits during the free audit or Entry plan?",
+    question: "Can Growcin make edits during a read-only audit or Entry plan?",
     answer:
-      "No. Both the free read-only audit and the Entry plan ($89/mo) are limited strictly to observation and reporting. No write actions can run on your campaigns.",
+      "No. Both read-only account audits and the Entry plan ($89/mo) are limited strictly to observation and reporting. No write actions can run on your campaigns.",
   },
   {
     question: "How do I revoke Growcin's access?",
@@ -133,7 +133,7 @@ export default function SecurityPage() {
               <span className="material-symbols-outlined text-3xl text-emerald-600 mb-4">visibility</span>
               <h3 className="text-lg font-bold text-slate-900 mb-2">Least-Privilege Audits</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Free audits and Entry plans operate read-only. You never hand over budget-editing or publishing authority to run diagnostics.
+                Read-only audits and Entry plans never request budget-editing or publishing authority to run diagnostics.
               </p>
             </div>
             <div className="p-7 rounded-3xl bg-[#FAF8FD] border border-purple-100">
@@ -174,7 +174,7 @@ export default function SecurityPage() {
               <thead>
                 <tr className="bg-purple-50/60 border-b border-purple-100 text-xs font-bold text-slate-700">
                   <th className="py-4 px-6 w-[38%]">Capability</th>
-                  <th className="py-4 px-4 text-center">Free Audit &amp; Entry</th>
+                  <th className="py-4 px-4 text-center">Read-Only &amp; Entry</th>
                   <th className="py-4 px-4 text-center">Starter &amp; Agency</th>
                   <th className="py-4 px-6">Scope Note</th>
                 </tr>

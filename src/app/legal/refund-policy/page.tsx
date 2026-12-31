@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Refund Policy",
   description:
-    "Growcin subscription cancellation, free audit, and 14-day refund request policy.",
+    "Growcin subscription cancellation, onboarding audit terms, and 14-day refund request policy.",
   alternates: { canonical: "https://www.growcin.com/legal/refund-policy/" },
 };
 
@@ -25,9 +25,9 @@ export default function RefundPolicyPage() {
       <section className="py-20">
         <div className="container mx-auto px-6 max-w-3xl space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 mb-2">1. Free Trial &amp; Audit</h2>
+            <h2 className="text-xl font-bold text-slate-900 mb-2">1. Onboarding &amp; Account Review</h2>
             <p>
-              We provide a 100% free read-only Meta Ads account audit with zero financial obligation so you can experience our intelligence and report quality before purchasing any subscription.
+              Before choosing a paid subscription, you can review our sample audit reports and request a read-only onboarding walkthrough to evaluate Growcin&apos;s diagnostic format and permissions model.
             </p>
           </div>
 

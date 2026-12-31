@@ -52,7 +52,7 @@ const ONBOARDING_STEPS = [
   {
     step: "01",
     title: "Connect in read-only mode",
-    desc: "Grant read-only visibility to your Meta ad account in under two minutes. No card needed, and Growcin cannot edit live ads.",
+    desc: "Grant read-only visibility to your Meta ad account in under two minutes. Growcin cannot edit live ads.",
   },
   {
     step: "02",
@@ -120,14 +120,14 @@ const DIAGNOSTIC_GUIDES = [
 
 const FAQS = [
   {
-    title: "What do I actually receive in the free Meta ads audit?",
+    title: "What do I actually receive in the Meta ads audit?",
     content:
       "You get a prioritized diagnostic covering your last 30 days of campaign data—highlighting wasted off-hour spend, rising cost-per-lead drift, tired creatives, audience overlap, and thin conversion samples, ranked by budget exposure.",
   },
   {
     title: "Is the initial audit strictly read-only?",
     content:
-      "Yes. Both the free audit and the Entry plan run strictly read-only. Growcin analyzes performance data and surfaces recommendations, with zero ability to modify budgets, swap creatives, edit targeting, or publish ads.",
+      "Yes. Both the read-only account audit and the Entry plan run strictly read-only. Growcin analyzes performance data and surfaces recommendations, with zero ability to modify budgets, swap creatives, edit targeting, or publish ads.",
   },
   {
     title: "Can Growcin pause underperforming ads automatically?",
@@ -157,7 +157,7 @@ const FAQS = [
   {
     title: "How does Growcin pricing work?",
     content:
-      "Connecting an account for your read-only audit is free with no card required. Paid plans start at $89/month for one brand (Entry), $161/month for three ad accounts with opt-in guardrails (Starter), and $549/month for up to 15 accounts with WhatsApp qualification (Agency).",
+      "Paid plans start at $89/month for one brand (Entry), $161/month for three ad accounts with opt-in guardrails (Starter), and $549/month for up to 15 accounts with WhatsApp qualification (Agency).",
   },
   {
     title: "Can my agency media buyer connect a client account for me?",
@@ -200,7 +200,6 @@ export default function Home() {
                   "Meta Ads monitoring platform that detects CPA drift, creative fatigue, off-hour spend waste, and audience overlap—read-only by default, with optional opt-in CPA guardrails and lead qualification.",
                 publisher: { "@id": "https://www.growcin.com/about/facts/#organization" },
                 offers: [
-                  { "@type": "Offer", name: "Free Audit", price: "0", priceCurrency: "USD" },
                   { "@type": "Offer", name: "Entry", price: "89", priceCurrency: "USD" },
                   { "@type": "Offer", name: "Starter", price: "161", priceCurrency: "USD" },
                   { "@type": "Offer", name: "Agency", price: "549", priceCurrency: "USD" },
@@ -280,7 +279,7 @@ export default function Home() {
                   className="group relative pl-7 pr-2 py-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white text-base font-semibold rounded-full shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/35 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-3 overflow-hidden cursor-pointer"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer pointer-events-none" />
-                  <span className="relative z-10">Get Free Read-Only Audit</span>
+                  <span className="relative z-10">Request Read-Only Audit</span>
                   <div className="relative z-10 w-9 h-9 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-white/30 group-hover:rotate-45 transition-all duration-300">
                     <span className="material-symbols-outlined text-[18px]">arrow_outward</span>
                   </div>
@@ -306,7 +305,7 @@ export default function Home() {
                 <div className="hidden sm:block text-slate-200">|</div>
                 <div className="flex items-center">
                   <span className="material-symbols-outlined text-sm align-middle mr-1 text-emerald-500">check_circle</span>
-                  No card required
+                  No write permissions
                 </div>
                 <div className="hidden sm:block text-slate-200">|</div>
                 <div className="flex items-center">
@@ -614,7 +613,7 @@ export default function Home() {
               <div className="flex items-center justify-between mb-4">
                 <span className="material-symbols-outlined text-2xl text-emerald-600">visibility</span>
                 <span className="rounded-full bg-white border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
-                  Free &amp; Entry
+                  Entry Plan
                 </span>
               </div>
               <h3 className="text-lg font-bold text-slate-900 mb-2">Read-Only Monitoring</h3>
@@ -707,13 +706,13 @@ export default function Home() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 9. FREE AUDIT CHECKLIST & 3-STEP ONBOARDING                               */}
+      {/* 9. ACCOUNT AUDIT CHECKLIST & 3-STEP ONBOARDING                            */}
       {/* ========================================================================= */}
       <section className="py-20 sm:py-24 bg-[#FAF8FD] border-y border-purple-100/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#A855F7] block mb-3">
-              Inside Your Free Audit
+              Inside Your Account Audit
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12]">
               What gets checked{" "}
@@ -742,7 +741,7 @@ export default function Home() {
           <div className="rounded-3xl bg-white border border-purple-100 p-6 sm:p-10 shadow-xs">
             <div className="text-center mb-10">
               <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
-                How the free audit works
+                How the account audit works
               </h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -921,14 +920,14 @@ export default function Home() {
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-5">
-            Free read-only audit.{" "}
+            Read-only monitoring.{" "}
             <span className="font-serif-accent italic font-normal text-[#A855F7]">
               Plans from $89/month.
             </span>
           </h2>
 
           <p className="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600 mb-12">
-            Start with zero-risk diagnostics. Upgrade only when you want ongoing alerts, opt-in CPA guardrails, or multi-account agency tooling.
+            Start with read-only diagnostics on one brand, or move up when you need opt-in CPA guardrails and multi-account agency tooling.
           </p>
 
           <div className="grid gap-6 sm:grid-cols-3 text-left items-stretch">

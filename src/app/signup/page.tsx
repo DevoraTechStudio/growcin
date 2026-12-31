@@ -17,7 +17,7 @@ export default function SignupPage() {
           <Logo iconClassName="w-10 h-10" />
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Opening Free Audit Form...
+          Opening Audit Request Form...
         </h1>
         <p className="text-sm text-slate-500">
           You are being redirected to our Google Form. If it does not open automatically, click below.
@@ -26,7 +26,7 @@ export default function SignupPage() {
           href={GOOGLE_FORM_URL}
           className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] text-white text-sm font-semibold shadow-md shadow-purple-500/20 hover:opacity-95 transition-opacity"
         >
-          <span>Open Free Audit Form</span>
+          <span>Open Audit Request Form</span>
           <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>
       </div>

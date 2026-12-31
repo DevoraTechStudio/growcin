@@ -360,7 +360,7 @@ export function AuditWalkthrough() {
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-2 text-base font-semibold text-purple-600 transition-colors hover:text-purple-700"
                   >
-                    <span>Get your free read-only audit</span>
+                    <span>Request a read-only audit</span>
                     <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">
                       arrow_forward
                     </span>

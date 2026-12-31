@@ -17,7 +17,7 @@ const WATCH_LIST = [
 ]
 
 const SCOPES = [
-  { mode: "Free Audit & Entry", scope: "Strictly Read-Only", detail: "Monitors anomalies, scores risks, and delivers three-part briefs. Cannot edit budgets, copy, or targeting." },
+  { mode: "Read-Only & Entry", scope: "Strictly Read-Only", detail: "Monitors anomalies, scores risks, and delivers three-part briefs. Cannot edit budgets, copy, or targeting." },
   { mode: "Starter & Agency", scope: "Opt-In CPA Pause", detail: "Optionally pauses an ad set breaching your chosen max CPA cap—every action is logged with timestamp." },
   { mode: "Agency Lead Screening", scope: "WhatsApp / IG Module", detail: "Screens inbound inquiries before sales calls so teams stop paying for empty clicks and unqualified forms." },
 ]

@@ -29,7 +29,7 @@ const FAQS = [
   { q: "How much history do I need for a meaningful Meta Ads audit?", a: "Thirty days of active spend gives enough hourly, creative, and rolling-baseline data to catch recurring waste patterns without cherry-picking one noisy week." },
   { q: "Is a read-only audit safe for client accounts?", a: "Yes. Read-only access cannot alter budgets, publish ads, or edit targeting—making it ideal for onboarding reviews and agency prospect audits." },
   { q: "What is the biggest mistake teams make after an audit?", a: "Changing five settings at once. Pick the single highest-impact leak first so results stay measurable." },
-  { q: "How long does the Growcin free audit take?", a: "Once submitted, you receive a ranked 30-day diagnostic report highlighting waste, drift, and fatigue priorities within 24 hours." },
+  { q: "How long does a Growcin account audit take?", a: "Once submitted, you receive a ranked 30-day diagnostic report highlighting waste, drift, and fatigue priorities within 24 hours." },
 ]
 
 export default function AuditAccountGuidePage() {
@@ -66,7 +66,7 @@ export default function AuditAccountGuidePage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] text-white font-semibold text-sm shadow-md"
                 >
-                  <span>Start Free Read-Only Audit</span>
+                  <span>Request Read-Only Audit</span>
                   <span className="material-symbols-outlined text-base">arrow_forward</span>
                 </a>
                 <Link href="/#sample-audit" className="px-6 py-3.5 rounded-full border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50">

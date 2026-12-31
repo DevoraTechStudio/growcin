@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   keywords: [
     "Growcin",
     "AI campaign intelligence",
-    "free Meta Ads audit",
+    "Meta Ads audit",
     "ad spend protection",
     "CPA guardrails",
     "creative fatigue detection",

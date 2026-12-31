@@ -109,7 +109,7 @@ export default function CreativeFatigueDetectionPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] text-white font-semibold text-sm shadow-md shadow-purple-500/20"
               >
-                <span>Scan Active Creatives Free</span>
+                <span>Request Creative Audit</span>
                 <span className="material-symbols-outlined text-base">arrow_forward</span>
               </a>
             </div>

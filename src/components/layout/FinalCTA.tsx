@@ -15,7 +15,7 @@ export function FinalCTA() {
             <div className="inline-flex items-center gap-4 mb-6">
               <span className="w-8 sm:w-12 h-px bg-white/40" />
               <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.45em] text-white/70">
-                FREE AUDIT
+                ACCOUNT AUDIT
               </span>
               <span className="w-8 sm:w-12 h-px bg-white/40" />
             </div>
@@ -23,7 +23,7 @@ export function FinalCTA() {
               Stop ad budget leaks before they cost you.
             </h2>
             <p className="text-sm sm:text-base md:text-lg text-white/80 mb-8 sm:mb-10 max-w-xl mx-auto leading-relaxed">
-              Get an instant audit of your ad accounts. Growcin spots CPA spikes, tired creatives, and lost leads — then gives you an exact, step-by-step fix.
+              Get a structured diagnostic of your ad accounts. Growcin spots CPA spikes, tired creatives, and lost leads — then gives you an exact, step-by-step fix.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
@@ -45,7 +45,7 @@ export function FinalCTA() {
               </a>
             </div>
             <p className="text-sm text-white/85 mt-8">
-              100% free · Read-only access · No credit card required
+              Read-only access · Plans from $89/mo · Cancel anytime
             </p>
           </div>
         </div>

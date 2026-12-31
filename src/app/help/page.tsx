@@ -6,8 +6,8 @@ import Link from "next/link"
 const HELP_TOPICS = [
   {
     category: "Getting Started",
-    q: "How do I start a free Meta Ads audit?",
-    a: "Click Free Audit anywhere on the site to share your details. Audits are strictly read-only with no credit card required and zero edits to live campaigns.",
+    q: "How do I request a Meta Ads audit?",
+    a: "Click Request Audit anywhere on the site to share your details. Audits run strictly read-only with zero edits to live campaigns.",
   },
   {
     category: "Getting Started",
@@ -17,7 +17,7 @@ const HELP_TOPICS = [
   {
     category: "Permissions & Safety",
     q: "Can Growcin pause or edit ads automatically?",
-    a: "Free audits and Entry ($89/mo) are strictly read-only. Optional CPA pause guardrails exist on Starter ($161/mo) and Agency ($549/mo) and only trigger if you enable them yourself.",
+    a: "Read-only audits and Entry ($89/mo) never modify live campaigns. Optional CPA pause guardrails exist on Starter ($161/mo) and Agency ($549/mo) and only trigger if you enable them yourself.",
   },
   {
     category: "Permissions & Safety",

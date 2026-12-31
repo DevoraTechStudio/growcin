@@ -8,7 +8,7 @@ const CAPABILITIES = [
   {
     id: "audit",
     icon: "analytics",
-    scope: "Free & All Plans",
+    scope: "All Plans",
     title: "30-Day Read-Only Account Audit",
     problem: "Most accounts hide spend waste across hours, placements, and older ad sets that weekly summaries average together.",
     how: "Growcin pulls 30 days of campaign telemetry read-only and ranks issues by budget exposure so your buyer starts with the biggest leak.",
@@ -81,9 +81,9 @@ const CAPABILITIES = [
 
 const FEATURES_FAQS = [
   {
-    question: "Are all eight features active during the free audit?",
+    question: "Are all eight features active on every plan?",
     answer:
-      "The free audit covers read-only diagnostics: 30-day scoring, CPA drift checks, creative fatigue signals, off-hour waste, overlap detection, and three-part briefs. Opt-in auto-pause requires Starter or Agency; WhatsApp/IG qualification requires Agency or Enterprise.",
+      "Read-only diagnostics (30-day scoring, CPA drift checks, creative fatigue signals, off-hour waste, and three-part briefs) start on Entry ($89/mo). Audience overlap alerts and opt-in auto-pause start on Starter ($161/mo); WhatsApp/IG qualification requires Agency ($549/mo) or Enterprise.",
   },
   {
     question: "How are features controlled inside multi-client agencies?",
@@ -144,7 +144,7 @@ export default function FeaturesPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-purple-700 hover:to-indigo-700 text-white font-semibold rounded-full shadow-lg shadow-purple-500/25 transition-all hover:-translate-y-0.5"
                 >
-                  <span>Run Free Read-Only Audit</span>
+                  <span>Request Read-Only Audit</span>
                   <span className="material-symbols-outlined text-base">arrow_forward</span>
                 </a>
                 <Link

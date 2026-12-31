@@ -15,7 +15,7 @@ const SOLO_FAQS = [
   {
     question: "Which plan fits a single brand best?",
     answer:
-      "Start with the free read-only audit, then move to Entry ($89/mo) for ongoing monitoring on 1 Meta ad account without write permissions.",
+      "Start on the Entry plan ($89/mo) for ongoing read-only monitoring on 1 Meta ad account without write permissions.",
   },
   {
     question: "Do I need technical skills to connect my ad account?",
@@ -77,7 +77,7 @@ export default function SolopreneursPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-purple-700 hover:to-indigo-700 text-white font-semibold rounded-full shadow-lg shadow-purple-500/25 transition-all hover:-translate-y-0.5"
                 >
-                  <span>Run Free Read-Only Audit</span>
+                  <span>Request Read-Only Audit</span>
                   <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
                 </a>
                 <Link

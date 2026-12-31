@@ -19,12 +19,12 @@ const PRICING_FAQS = [
   {
     question: "Which plans are read-only, and which can pause ads?",
     answer:
-      "The free audit and Entry plan ($89/mo) are strictly read-only — Growcin analyzes performance and reports risks with zero permission to edit campaigns. Starter ($161/mo) and Agency ($549/mo) unlock optional CPA pause guardrails that only run when you enable them yourself.",
+      "The Entry plan ($89/mo) and read-only audit walkthroughs are strictly read-only — Growcin analyzes performance and reports risks with zero permission to edit campaigns. Starter ($161/mo) and Agency ($549/mo) unlock optional CPA pause guardrails that only run when you enable them yourself.",
   },
   {
-    question: "Is there any setup fee or credit card needed for the free audit?",
+    question: "Is there any setup fee to get started?",
     answer:
-      "No setup fees and no credit card required. You can connect one Meta ad account in read-only mode to receive a 30-day diagnostic report before deciding on a paid tier.",
+      "No setup fees. Request a read-only account walkthrough to review our 30-day diagnostic format before selecting a monthly or annual plan.",
   },
   {
     question: "How does annual billing work? Are there free months?",
@@ -174,7 +174,7 @@ export default function PricingPage() {
           </h1>
 
           <p className="mx-auto max-w-2xl text-lg sm:text-xl text-slate-600 leading-relaxed mb-8">
-            Start with a free read-only audit of your Meta account. Upgrade only when you want continuous monitoring, opt-in guardrails, or multi-client agency tools.
+            Read-only Meta ads monitoring with clear plans for single brands, growing teams, and performance agencies. Upgrade whenever you need opt-in guardrails or multi-client tools.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500 mb-9">
@@ -184,7 +184,7 @@ export default function PricingPage() {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="material-symbols-outlined text-sm text-emerald-500">check_circle</span>
-              No card for free audit
+              Read-only audit mode
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="material-symbols-outlined text-sm text-emerald-500">check_circle</span>
@@ -483,19 +483,18 @@ export default function PricingPage() {
             </div>
           </div>
 
-          {/* FREE READ-ONLY AUDIT BANNER */}
+          {/* READ-ONLY AUDIT WALKTHROUGH BANNER */}
           <div className="mt-16 rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-purple-900 via-indigo-950 to-slate-900 text-white shadow-2xl relative overflow-hidden">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-center">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-mono text-purple-300 uppercase tracking-widest mb-4">
-                  Zero risk to test
+                  Read-only diagnostics
                 </div>
                 <h3 className="text-3xl sm:text-4xl font-bold mb-3">
-                  Start with a free read-only audit first
+                  Request a read-only account audit
                 </h3>
                 <p className="text-purple-200 text-base max-w-2xl leading-relaxed mb-6">
-                  <span className="text-2xl font-bold text-white font-mono mr-2">$0</span>
-                  with no credit card required. Link one live Meta ad account in read-only mode to see creative fatigue, off-hour waste, and CPA drift findings within 24 hours.
+                  Share your details to review how Growcin evaluates one live Meta ad account in read-only mode — highlighting creative fatigue, off-hour waste, and CPA drift findings within 24 hours.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-300">
@@ -521,7 +520,7 @@ export default function PricingPage() {
                   rel="noopener noreferrer"
                   className="px-8 py-4 rounded-full bg-white text-slate-950 font-bold text-sm hover:bg-purple-50 transition-colors shadow-lg shadow-black/30 whitespace-nowrap block text-center"
                 >
-                  Start Free Audit &rarr;
+                  Request Audit &rarr;
                 </a>
                 <Link
                   href="/#sample-audit"

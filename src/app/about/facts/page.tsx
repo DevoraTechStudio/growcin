@@ -9,7 +9,6 @@ export const metadata: Metadata = {
 }
 
 const PUBLISHED_PLANS = [
-  { name: "Free Audit", monthly: "$0", annual: "—", accounts: "1 Meta ad account", scope: "Strictly read-only", seats: "1 seat" },
   { name: "Entry", monthly: "$89/mo", annual: "$1,068/yr (12 mo)", accounts: "1 Meta ad account", scope: "Strictly read-only", seats: "1 seat" },
   { name: "Starter", monthly: "$161/mo", annual: "$1,932/yr (12 mo)", accounts: "3 Meta ad accounts", scope: "Opt-in CPA pause", seats: "2 seats" },
   { name: "Agency", monthly: "$549/mo", annual: "$6,588/yr (12 mo)", accounts: "15 Meta ad accounts", scope: "Opt-in CPA pause + WhatsApp", seats: "10 seats" },
@@ -61,7 +60,7 @@ export default function FactSheetPage() {
             <h2 className="text-2xl font-bold text-slate-900 mb-4">Monitoring vs Optional Messaging Modules</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
               <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6">
-                <h3 className="font-bold text-slate-900 mb-2">Core (Read-Only on Free &amp; Entry)</h3>
+                <h3 className="font-bold text-slate-900 mb-2">Core (Read-Only on Entry)</h3>
                 <ul className="space-y-2 text-slate-700">
                   <li>&bull; 30-day Meta ad account audit</li>
                   <li>&bull; Rolling CPA drift detection</li>

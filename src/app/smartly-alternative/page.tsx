@@ -27,7 +27,7 @@ const TOOLS = [
     tag: "Monitoring & Triage",
     summary:
       "Built for performance agencies and brands that want calm, read-only Meta Ads monitoring without migrating creative production out of Ads Manager. Scores off-hour waste, rolling CPA drift, creative fatigue, and audience overlap—ranked by spend at risk.",
-    strengths: ["Read-only free audit & Entry plan ($89/mo)", "Three-part briefs with supporting metrics", "Optional WhatsApp & IG lead qualification on Agency ($549/mo)"],
+    strengths: ["Read-only Entry plan ($89/mo)", "Three-part briefs with supporting metrics", "Optional WhatsApp & IG lead qualification on Agency ($549/mo)"],
     tradeoffs: "Not designed for dynamic catalog video generation or bulk cross-network creative templating.",
     bestFor: "Agencies running 3–15+ Meta accounts and lean brands tired of spreadsheet checks.",
   },
@@ -130,7 +130,7 @@ const FAQS = [
   },
   {
     q: "What is the safest way to test Growcin first?",
-    a: "Start with the free read-only Meta Ads audit on one account. Growcin requests zero write permissions during evaluation so your current stack stays untouched.",
+    a: "Request a read-only Meta Ads walkthrough or start on the Entry plan ($89/mo) for one account. Growcin requests zero write permissions in read-only mode so your current stack stays untouched.",
   },
 ]
 

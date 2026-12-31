@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Offer Terms",
   description:
-    "Terms governing Growcin promotional offers, free Meta Ads audits, annual discounts, and credits.",
+    "Terms governing Growcin promotional offers, read-only Meta Ads audits, annual billing, and credits.",
   alternates: { canonical: "https://www.growcin.com/legal/offer-terms/" },
 };
 
@@ -25,9 +25,9 @@ export default function OfferTermsPage() {
       <section className="py-20">
         <div className="container mx-auto px-6 max-w-3xl space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 mb-2">1. Free Meta Ads Audit</h2>
+            <h2 className="text-xl font-bold text-slate-900 mb-2">1. Read-Only Meta Ads Audit</h2>
             <p>
-              The free Meta Ads audit provided by Growcin is 100% complimentary and read-only. No payment information or credit card is required to initiate the audit.
+              Read-only Meta Ads audits provided by Growcin operate without write access to live campaigns. Scope, turnaround time, and any applicable pricing are governed by your selected plan or written onboarding agreement.
             </p>
           </div>
 

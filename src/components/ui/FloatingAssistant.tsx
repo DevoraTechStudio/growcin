@@ -10,7 +10,7 @@ const MASCOT_MESSAGES = [
   "Ask me — I won't bite!",
   "Losing money on ads?",
   "I can help you scale",
-  "Free Meta account audit in 24h",
+  "Meta account audit in 24h",
 ]
 
 interface Message {
@@ -42,7 +42,7 @@ const AI_RESPONSES: Record<string, string> = {
   "What is the WhatsApp qualification layer?":
     "Instead of dumping raw form leads onto your sales team, Growcin instantly engages each lead on WhatsApp, asks pre-qualification questions (budget, timeframe, authority), and only alerts closers for high-intent buyers.",
   "How can I audit my Meta Ads account?":
-    "We offer a 100% free, read-only Meta account audit. No credit card required, we never ask for write access. Simply click 'Run my free audit' to connect.",
+    "We offer a read-only Meta account audit with zero write access required. Simply click 'Request Audit' to share your details and book a walkthrough.",
   "Does Growcin replace Ads Manager?":
     "No. Growcin connects to your existing Meta Ads Manager as an intelligent monitoring and optimization layer. You maintain full ownership and control of your campaigns.",
 }
@@ -89,7 +89,7 @@ export function FloatingAssistant() {
     setTimeout(() => {
       const reply =
         AI_RESPONSES[q] ||
-        `Great question regarding "${q}". Growcin analyzes your ad sets, flags creative fatigue, and routes leads through WhatsApp qualification. For detailed insight into your specific metrics, run a free read-only campaign audit!`
+        `Great question regarding "${q}". Growcin analyzes your ad sets, flags creative fatigue, and routes leads through WhatsApp qualification. For detailed insight into your specific metrics, request a read-only campaign audit!`
 
       const assistantMsg: Message = {
         id: (Date.now() + 1).toString(),
@@ -229,7 +229,7 @@ export function FloatingAssistant() {
                 onClick={() => setIsOpen(false)}
                 className="text-center text-[11px] font-bold text-[#A855F7] hover:underline"
               >
-                Or request a free 24-hour Meta Campaign Audit &rarr;
+                Or request a 24-hour Meta Campaign Audit &rarr;
               </Link>
             </div>
           </motion.div>

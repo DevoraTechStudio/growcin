@@ -283,7 +283,7 @@ export default function LoginPage() {
                   href="/signup/"
                   className="text-[#A855F7] hover:underline font-bold"
                 >
-                  Start free trial
+                  Request audit
                 </Link>
               </div>
             </div>

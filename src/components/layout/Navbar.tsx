@@ -102,8 +102,8 @@ export function Navbar() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white bg-primary hover:bg-primary-dark transition-all duration-200 shadow-sm shadow-primary/20 active:scale-95 whitespace-nowrap"
           >
-            <span className="sm:hidden">Free Audit</span>
-            <span className="hidden sm:inline">Get Free Audit</span>
+            <span className="sm:hidden">Get Audit</span>
+            <span className="hidden sm:inline">Request Audit</span>
             <span className="material-symbols-outlined text-[15px] leading-none -mr-0.5" aria-hidden="true">
               arrow_forward
             </span>
@@ -168,7 +168,7 @@ export function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full py-3 px-4 flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-dark text-white rounded-full text-xs font-bold uppercase tracking-widest shadow-sm shadow-primary/25 active:scale-[0.98] transition-all"
                 >
-                  <span>Get Free Audit</span>
+                  <span>Request Audit</span>
                   <span className="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
                 </a>
 

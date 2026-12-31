@@ -41,7 +41,7 @@ export default function TermsConditionsPage() {
           <div>
             <h2 className="text-xl font-bold text-slate-900 mb-2">3. Account Permissions &amp; Data Access</h2>
             <p>
-              For our free campaign audit, we request strictly read-only OAuth permissions from your connected Meta Ads account. We do not have write permissions to spend your ad budget, publish ads, or alter campaigns without your explicit configuration and authorization.
+              For read-only campaign audits, we request strictly read-only OAuth permissions from your connected Meta Ads account. We do not have write permissions to spend your ad budget, publish ads, or alter campaigns without your explicit configuration and authorization.
             </p>
           </div>
 

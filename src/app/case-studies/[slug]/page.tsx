@@ -268,7 +268,7 @@ export default async function CaseStudyDetailPage({
           <div className="pt-6 flex flex-wrap items-center gap-4">
             <Button size="lg" asChild>
               <a href="https://forms.gle/36tzEAi9VzfcBD9EA" target="_blank" rel="noopener noreferrer">
-                Run Free Read-Only Audit
+                Request Read-Only Audit
               </a>
             </Button>
             <Link href="/case-studies/" className="text-sm font-bold text-[#A855F7] hover:underline">
